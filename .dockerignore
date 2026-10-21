@@ -1,0 +1,11 @@
+.git
+.openai
+.vercel
+node_modules
+dist
+artifacts
+tests
+*.zip
+*.tar.gz
+.env*
+README.md

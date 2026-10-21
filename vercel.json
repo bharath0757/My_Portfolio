@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm test && npm run build && npm run check",
+  "outputDirectory": "dist",
+  "installCommand": "npm ci --ignore-scripts",
+  "trailingSlash": true,
+  "rewrites": [
+    {"source":"/editor", "destination":"/api/editor?action=page"},
+    {"source":"/editor/:path*", "destination":"/api/editor?action=page"},
+    {"source":"/__editor/:action", "destination":"/api/editor?action=:action"},
+    {"source":"/auth/:action", "destination":"/api/editor?action=:action"}
+  ],
+  "functions": {"api/editor.js":{"maxDuration":60}},
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+      { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+    ] },
+    { "source": "/content.json", "headers": [{"key":"Cache-Control","value":"public, max-age=0, must-revalidate"}] }
+  ]
+}

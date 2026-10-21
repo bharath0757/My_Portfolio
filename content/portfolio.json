@@ -1,0 +1,1444 @@
+{
+  "schemaVersion": 1,
+  "profile": {
+    "name": "Bharath Gurram",
+    "shortName": "Bharath",
+    "role": "Cloud engineering internship candidate",
+    "location": "Vijayawada, Andhra Pradesh, India",
+    "email": "bharathgurram0757@gmail.com",
+    "phone": "+91 7013905441",
+    "github": "https://github.com/bharath0757",
+    "linkedin": "https://www.linkedin.com/in/gurram-bharath-605935395",
+    "availability": "Open to cloud internships",
+    "headline": "Ideas on earth.\nBuilt for\nthe cloud.",
+    "intro": "I'm Bharath, a Computer Science student turning ideas into full-stack applications while learning the cloud infrastructure behind them.",
+    "about": "I enjoy the space where useful software meets thoughtful design. My work combines Python, full-stack development, and AI integration, with AWS as my primary cloud learning focus. I'm looking for an internship where I can help deploy, maintain, and troubleshoot cloud solutions.",
+    "resume": "assets/Bharath_Gurram_Cloud_Internship_Resume.pdf",
+    "cv": "assets/Bharath_Gurram_CV.pdf",
+    "keySkills": [
+      "AWS foundations",
+      "Python & FastAPI",
+      "Docker",
+      "React & TypeScript",
+      "PostgreSQL"
+    ],
+    "siteUrl": ""
+  },
+  "projects": [
+    {
+      "slug": "crimelens",
+      "name": "CrimeLensAI",
+      "category": "Cloud & backend",
+      "summary": "Linking case evidence through independent services.",
+      "description": "CrimeLensAI is a collaborative case-analysis prototype that brings unstructured case evidence, extracted entities, and cross-case relationships into one workflow. A React interface supports case intake and investigation views, while Python services process evidence and expose application APIs. Entity extraction combines spaCy, pattern-based processing, fuzzy matching, and entity resolution to help connect references to people, places, and other case entities.\n\nPostgreSQL stores relational case information and Neo4j represents graph relationships. A hash-chained audit ledger records changes, and Docker Compose separates the interface, APIs, extraction, ingestion, graph, and audit components. My documented team responsibility is entity extraction and resolution. The system is presented as a prototype, not as a verified operational law-enforcement platform.",
+      "status": "Containerized for cloud deployment",
+      "year": "",
+      "tags": [
+        "React",
+        "FastAPI",
+        "spaCy",
+        "Neo4j"
+      ],
+      "tools": [
+        "React",
+        "FastAPI",
+        "spaCy",
+        "Neo4j",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "contributions": [
+        "The README identifies my lead area as entity extraction: NLP, fuzzy matching, and entity resolution. The wider application is a team project."
+      ],
+      "deployment": "Docker Compose defines the frontend, API, extraction, graph, ingestion, audit services, and databases. Render and Vercel deployment configurations are present; a live deployment was not tested.",
+      "cloudFocus": "Service boundaries, data stores, configuration, and deployment workflows.",
+      "repository": "https://github.com/bharath0757/CrimeLensAI",
+      "demo": "https://crime-lens-ai-two.vercel.app/",
+      "image": "",
+      "imageAlt": "",
+      "featured": true,
+      "visibility": "public",
+      "repoName": "CrimeLensAI",
+      "reviewedAt": "2026-10-20",
+      "architecture": [
+        {
+          "id": "interface",
+          "name": "Interface",
+          "technology": "React + TypeScript + Vite",
+          "detail": "Investigator-facing case intake, network analysis, and audit views."
+        },
+        {
+          "id": "extraction",
+          "name": "Extraction",
+          "technology": "FastAPI + spaCy + regex",
+          "detail": "My documented module lead area: entity extraction and resolution, with confidence scores and source offsets."
+        },
+        {
+          "id": "data",
+          "name": "Data & audit",
+          "technology": "PostgreSQL + Neo4j",
+          "detail": "Relational case storage, cross-case graph relationships, and a hash-chained audit service."
+        },
+        {
+          "id": "delivery",
+          "name": "Delivery",
+          "technology": "Docker Compose",
+          "detail": "Separately containerized services with health checks. Render and Vercel configurations are provided."
+        }
+      ],
+      "stack": [
+        "Frontend: React, TypeScript, Vite",
+        "Backend: Python, FastAPI",
+        "NLP: spaCy, pattern matching, fuzzy matching, entity resolution",
+        "Data: PostgreSQL and Neo4j",
+        "Delivery: Docker Compose; Vercel web deployment"
+      ],
+      "filters": [
+        "Cloud",
+        "AI",
+        "Full Stack"
+      ]
+    },
+    {
+      "slug": "forge-iq",
+      "name": "ForgeIQ",
+      "category": "Cloud & backend",
+      "summary": "Turning industrial documents into traceable product data.",
+      "description": "ForgeIQ explores how industrial documents can become structured product information. Its workflow ingests documents, extracts candidate attributes, normalizes values, and retains evidence references so a reviewer can trace information back to its source. Validation and conflict-review steps help surface inconsistent data before it is exported.\n\nThe interface uses Next.js and TypeScript. A FastAPI backend contains the enrichment pipeline and document-processing modules, while SQLAlchemy provides the data-access layer. Structured CSV export supports downstream use of reviewed information. Docker configuration supports service-based development; the Vercel link opens the deployed web application.",
+      "status": "Full-stack prototype",
+      "year": "",
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "FastAPI",
+        "SQLAlchemy"
+      ],
+      "tools": [
+        "Next.js",
+        "TypeScript",
+        "FastAPI",
+        "SQLAlchemy",
+        "Docker"
+      ],
+      "contributions": [
+        "The source includes a shared enrichment pipeline, document processing, normalization, validation, conflict handling, and delivery export modules."
+      ],
+      "deployment": "Docker Compose and hosting configuration files are included. Official benchmark accuracy is unavailable in the project documentation; no benchmark or uptime claims are made here.",
+      "cloudFocus": "Service boundaries, data stores, configuration, and deployment workflows.",
+      "repository": "https://github.com/bharath0757/Forge_IQ",
+      "demo": "https://forge-iq-omega.vercel.app/",
+      "image": "",
+      "imageAlt": "",
+      "featured": false,
+      "visibility": "public",
+      "repoName": "Forge_IQ",
+      "reviewedAt": "2026-10-20",
+      "architecture": [
+        {
+          "id": "implementation",
+          "name": "Implementation",
+          "technology": "Next.js / TypeScript / FastAPI / SQLAlchemy / Docker",
+          "detail": "An industrial product intelligence prototype with document ingestion, attribute normalization, evidence references, conflict review, and structured CSV export."
+        },
+        {
+          "id": "delivery",
+          "name": "Delivery",
+          "technology": "Full-stack prototype",
+          "detail": "Docker Compose and hosting configuration files are included. Official benchmark accuracy is unavailable in the project documentation; no benchmark or uptime claims are made here."
+        }
+      ],
+      "stack": [
+        "Frontend: Next.js and TypeScript",
+        "Backend: Python and FastAPI",
+        "Data access: SQLAlchemy",
+        "Processing: Document ingestion, normalization, validation, conflict review",
+        "Delivery: Docker and Vercel"
+      ],
+      "filters": [
+        "Cloud",
+        "AI",
+        "Full Stack"
+      ]
+    },
+    {
+      "slug": "floodguard",
+      "name": "FloodGuard AI",
+      "category": "Cloud & backend",
+      "summary": "Exploring flood response through maps and data.",
+      "description": "FloodGuard AI is a civic flood-management prototype with interfaces for citizens and a command center. The application brings together map-based risk zones, incident reports, shelter information, and alerts so different parts of a response workflow can be explored in a shared interface. Flood-simulation components support scenario exploration.\n\nReact and TypeScript power the web interface, and FastAPI provides Python APIs for GIS, risk, and shelter modules. PostGIS supports geospatial data, Redis is included in the service stack, and Docker supports the multi-service setup. The project demonstrates mapping and response workflows; its risk output should not be presented as a validated emergency-warning service.",
+      "status": "Multi-service prototype",
+      "year": "",
+      "tags": [
+        "React",
+        "TypeScript",
+        "FastAPI",
+        "PostGIS"
+      ],
+      "tools": [
+        "React",
+        "TypeScript",
+        "FastAPI",
+        "PostGIS",
+        "Redis",
+        "Docker"
+      ],
+      "contributions": [
+        "The source contains citizen and command-center interfaces, GIS and risk APIs, shelter modules, and flood-simulation components."
+      ],
+      "deployment": "Compose defines web, API, PostGIS, and Redis services. Root documentation includes older HackYatra planning content; this summary follows the current application source. No emergency-use or operational deployment claim is made.",
+      "cloudFocus": "Service boundaries, data stores, configuration, and deployment workflows.",
+      "repository": "https://github.com/bharath0757/GVMC_FloodGuard.AI",
+      "demo": "https://gvmc-flood-guard-ai-web.vercel.app/",
+      "image": "",
+      "imageAlt": "",
+      "featured": true,
+      "visibility": "public",
+      "repoName": "GVMC_FloodGuard.AI",
+      "reviewedAt": "2026-10-20",
+      "architecture": [
+        {
+          "id": "implementation",
+          "name": "Implementation",
+          "technology": "React / TypeScript / FastAPI / PostGIS / Redis / Docker",
+          "detail": "A civic flood-management prototype with map interfaces, risk zones, reports, shelter data, alerts, and a Python API."
+        },
+        {
+          "id": "delivery",
+          "name": "Delivery",
+          "technology": "Multi-service prototype",
+          "detail": "Compose defines web, API, PostGIS, and Redis services. Root documentation includes older HackYatra planning content; this summary follows the current application source. No emergency-use or operational deployment claim is made."
+        }
+      ],
+      "stack": [
+        "Frontend: React and TypeScript",
+        "Backend: Python and FastAPI",
+        "Geospatial data: PostGIS",
+        "Service stack: Redis and Docker",
+        "Delivery: Vercel web deployment"
+      ],
+      "filters": [
+        "Cloud",
+        "Full Stack"
+      ]
+    },
+    {
+      "slug": "focusmate",
+      "name": "FocusMate",
+      "category": "Web applications",
+      "summary": "A calmer place to build a study habit.",
+      "description": "FocusMate is a browser-based study dashboard for setting subject goals, running focus sessions, and reviewing study habits. The timer and session history persist locally, allowing a learner to return to their dashboard and continue tracking progress. Summaries organize study time across daily and weekly boundaries.\n\nThe application uses JavaScript with Vite, localStorage for persistence, and jsPDF for downloadable study reports. Its state model validates goals and prevents duplicate session completion. Because information is stored in the browser, the project does not require a separate database or account backend; progress is specific to that browser and device.",
+      "status": "Static application",
+      "year": "",
+      "tags": [
+        "JavaScript",
+        "Vite",
+        "localStorage",
+        "jsPDF"
+      ],
+      "tools": [
+        "JavaScript",
+        "Vite",
+        "localStorage",
+        "jsPDF"
+      ],
+      "contributions": [
+        "The state model validates goals, prevents duplicate session completion, preserves history, and calculates study time across day and week boundaries."
+      ],
+      "deployment": "The README links a Vercel app. Study data remains in browser storage, with no backend, cloud sync, or AI service.",
+      "cloudFocus": "Application delivery, state management, and interface design.",
+      "repository": "https://github.com/bharath0757/FocusMate_AI",
+      "demo": "https://focusmateai.vercel.app/",
+      "image": "",
+      "imageAlt": "",
+      "featured": false,
+      "visibility": "public",
+      "repoName": "FocusMate_AI",
+      "reviewedAt": "2026-10-20",
+      "architecture": [
+        {
+          "id": "implementation",
+          "name": "Implementation",
+          "technology": "JavaScript / Vite / localStorage / jsPDF",
+          "detail": "A study dashboard with subject goals, a persistent focus timer, session history, progress summaries, and downloadable PDF reports."
+        },
+        {
+          "id": "delivery",
+          "name": "Delivery",
+          "technology": "Static application",
+          "detail": "The README links a Vercel app. Study data remains in browser storage, with no backend, cloud sync, or AI service."
+        }
+      ],
+      "stack": [
+        "Frontend: JavaScript and Vite",
+        "Persistence: Browser localStorage",
+        "Reporting: jsPDF",
+        "Delivery: Static application on Vercel"
+      ],
+      "filters": [
+        "Frontend"
+      ]
+    },
+    {
+      "slug": "swasthyasetu",
+      "name": "SwasthyaSetu AI",
+      "category": "Cloud & backend",
+      "summary": "Connecting district health operations.",
+      "description": "SwasthyaSetu AI is a district health-operations demonstration that combines administrator views, medicine inventory, patient and bed records, maps, and forecasting helpers. It explores how operational information could be organized across a district rather than presenting isolated data screens.\n\nThe source separates a Next.js web interface, an Express API, and a FastAPI service. MongoDB is part of the data stack, and Docker Compose supports running the services together. Forecasting code uses linear regression with a statistical fallback. This is a software prototype: clinical suitability and predictive accuracy have not been established.",
+      "status": "Full-stack prototype",
+      "year": "",
+      "tags": [
+        "Next.js",
+        "Express",
+        "MongoDB",
+        "FastAPI"
+      ],
+      "tools": [
+        "Next.js",
+        "Express",
+        "MongoDB",
+        "FastAPI",
+        "Docker"
+      ],
+      "contributions": [
+        "The repository separates the web interface, Express API, and FastAPI service. Forecasting code uses linear regression with a statistical fallback."
+      ],
+      "deployment": "Docker Compose and service Dockerfiles support local deployment. This is a health-operations prototype; predictive quality and clinical use have not been validated.",
+      "cloudFocus": "Service boundaries, data stores, configuration, and deployment workflows.",
+      "repository": "https://github.com/bharath0757/Swatsyasetu-AI",
+      "demo": "https://swatsyasetu-ai-cdkh.vercel.app/",
+      "image": "",
+      "imageAlt": "",
+      "featured": true,
+      "visibility": "public",
+      "repoName": "Swatsyasetu-AI",
+      "reviewedAt": "2026-10-20",
+      "architecture": [
+        {
+          "id": "implementation",
+          "name": "Implementation",
+          "technology": "Next.js / Express / MongoDB / FastAPI / Docker",
+          "detail": "A district health-management demo with administrator views, medicine inventory, patient and bed records, maps, and forecasting helpers."
+        },
+        {
+          "id": "delivery",
+          "name": "Delivery",
+          "technology": "Full-stack prototype",
+          "detail": "Docker Compose and service Dockerfiles support local deployment. This is a health-operations prototype; predictive quality and clinical use have not been validated."
+        }
+      ],
+      "stack": [
+        "Frontend: Next.js",
+        "Backend: Express and FastAPI",
+        "Data: MongoDB",
+        "Forecasting: Python regression and statistical helpers",
+        "Delivery: Docker Compose; Vercel web deployment"
+      ],
+      "filters": [
+        "Cloud",
+        "AI",
+        "Full Stack"
+      ]
+    },
+    {
+      "slug": "trustguard",
+      "name": "TrustGuard",
+      "category": "Cloud & backend",
+      "summary": "Exploring controlled exam-paper delivery.",
+      "description": "TrustGuard is an exam-workflow prototype covering authentication, exam-paper upload, protected paper handling, approval flows, student activities, and audit events. Monitoring and attack-simulation modules support exploration of how an examination lifecycle can be observed and tested.\n\nReact and Vite provide the interface, with Python and FastAPI on the backend and SQLAlchemy for data access. The repository includes cryptography wrappers, container configuration, and Vercel deployment settings. Demo allowances remain in the exam lifecycle; the portfolio describes the implemented workflow without claiming a production security certification.",
+      "status": "Security workflow prototype",
+      "year": "",
+      "tags": [
+        "React",
+        "Vite",
+        "FastAPI",
+        "SQLAlchemy"
+      ],
+      "tools": [
+        "React",
+        "Vite",
+        "FastAPI",
+        "SQLAlchemy",
+        "Python"
+      ],
+      "contributions": [
+        "Application source covers paper upload, cryptography wrappers, exam lifecycle, audit, and student workflows."
+      ],
+      "deployment": "The repository includes container and Vercel configuration. Demo allowances exist in the lifecycle implementation; this portfolio does not claim a production security certification.",
+      "cloudFocus": "Service boundaries, data stores, configuration, and deployment workflows.",
+      "repository": "https://github.com/bharath0757/TrustGuard",
+      "demo": "https://trust-guard-n956.vercel.app/",
+      "image": "",
+      "imageAlt": "",
+      "featured": false,
+      "visibility": "public",
+      "repoName": "TrustGuard",
+      "reviewedAt": "2026-10-20",
+      "architecture": [
+        {
+          "id": "implementation",
+          "name": "Implementation",
+          "technology": "React / Vite / FastAPI / SQLAlchemy / Python",
+          "detail": "An exam workflow prototype with authentication, paper protection, approval flows, audit events, live monitoring, and attack-simulation modules."
+        },
+        {
+          "id": "delivery",
+          "name": "Delivery",
+          "technology": "Security workflow prototype",
+          "detail": "The repository includes container and Vercel configuration. Demo allowances exist in the lifecycle implementation; this portfolio does not claim a production security certification."
+        }
+      ],
+      "stack": [
+        "Frontend: React and Vite",
+        "Backend: Python and FastAPI",
+        "Data access: SQLAlchemy",
+        "Workflow: Authentication, paper protection, approval and audit modules",
+        "Delivery: Container configuration and Vercel"
+      ],
+      "filters": [
+        "Cloud",
+        "AI",
+        "Full Stack"
+      ]
+    },
+    {
+      "slug": "quizora",
+      "name": "Quizora",
+      "category": "Web applications",
+      "summary": "Practice, feedback, and progress in one learning space.",
+      "description": "Quizora is a responsive learning platform for placement preparation, Indian history and culture, and source-aware Indian epics. Learners can choose topics, quiz length, difficulty, and timed or untimed practice. The quiz flow supports checked answers, navigation, review marks, explanations, step-by-step solutions, and a regenerating hint-heart system. Results include score, accuracy, skipped answers, topic breakdown, review, and XP.\n\nReact, TypeScript, and Vite power the interface. Supabase Auth manages accounts, while PostgreSQL functions enforce identity, ownership, scoring, deadlines, progress, and hint balances. Saved question snapshots preserve the context of a quiz. Vercel hosts the web application. The current README documents a bank of 600 questions across 92 topics; filtered quizzes can be shorter when a topic has limited content.\n\nThe codebase also documents an optional PDF/DOCX Study Kit and temporary guest mode. These require their own migrations and server configuration, so they are distinct from the core account-based quiz experience. Quizora is a practice platform rather than a proctored examination system. Its repository remains private.",
+      "status": "Private source",
+      "year": "",
+      "tags": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Supabase"
+      ],
+      "tools": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Supabase",
+        "PostgreSQL"
+      ],
+      "contributions": [
+        "The application uses authenticated API calls for quiz sessions, answers, hints, completion, profile, and settings."
+      ],
+      "deployment": "Vercel configuration and database migrations are present. The repository is private, so source links are intentionally unavailable to visitors.",
+      "cloudFocus": "Application delivery, state management, and interface design.",
+      "repository": "",
+      "demo": "https://quizora-rosy.vercel.app/",
+      "image": "",
+      "imageAlt": "",
+      "featured": true,
+      "visibility": "private",
+      "repoName": "Quizora",
+      "reviewedAt": "2026-10-20",
+      "architecture": [
+        {
+          "id": "implementation",
+          "name": "Implementation",
+          "technology": "React / TypeScript / Vite / Supabase / PostgreSQL",
+          "detail": "A learning platform with configurable quizzes, answer explanations, hints, account-based progress, and study tools."
+        },
+        {
+          "id": "delivery",
+          "name": "Delivery",
+          "technology": "Private source",
+          "detail": "Vercel configuration and database migrations are present. The repository is private, so source links are intentionally unavailable to visitors."
+        }
+      ],
+      "stack": [
+        "Frontend: React, TypeScript, Vite",
+        "Identity: Supabase Auth",
+        "Data and rules: PostgreSQL functions through Supabase RPC",
+        "Persistence: Account profiles, quiz snapshots, answers, progress and hint balances",
+        "Delivery: Vercel; Supabase migrations and seed tooling"
+      ],
+      "filters": [
+        "Cloud",
+        "Full Stack"
+      ]
+    },
+    {
+      "slug": "citypulse",
+      "name": "CityPulse",
+      "category": "Web applications",
+      "summary": "From civic reports to actionable issues.",
+      "description": "CityPulse is a civic-issue prototype exploring AI-assisted triage of citizen reports. The browser interface sends report information to a Claude API integration and records changes through a client-side SHA-256 hash chain. The goal is to make issue handling easier to organize and its history easier to inspect.\n\nThe prototype uses HTML and JavaScript, with Web Crypto for hashing. A separate Solidity audit contract is included as an exploration of on-chain audit storage. A verified on-chain deployment is not established. A public deployment needs an appropriate server-side API integration so provider credentials are not exposed in browser code.",
+      "status": "Browser prototype",
+      "year": "",
+      "tags": [
+        "HTML",
+        "JavaScript",
+        "Claude API",
+        "Web Crypto"
+      ],
+      "tools": [
+        "HTML",
+        "JavaScript",
+        "Claude API",
+        "Web Crypto",
+        "Solidity"
+      ],
+      "contributions": [
+        "The HTML prototype implements a Web Crypto hash chain and an Anthropic API request. A separate Solidity audit contract is included."
+      ],
+      "deployment": "The browser prototype and contract are in the repository. An on-chain deployment was not verified. API integration needs an appropriate server-side deployment setup.",
+      "cloudFocus": "Application delivery, state management, and interface design.",
+      "repository": "https://github.com/bharath0757/CityPulse",
+      "demo": "",
+      "image": "",
+      "imageAlt": "",
+      "featured": false,
+      "visibility": "public",
+      "repoName": "CityPulse",
+      "reviewedAt": "2026-10-20",
+      "architecture": [
+        {
+          "id": "implementation",
+          "name": "Implementation",
+          "technology": "HTML / JavaScript / Claude API / Web Crypto / Solidity",
+          "detail": "A civic issue prototype with AI-assisted triage and a client-side SHA-256 audit chain for tracking recorded changes."
+        },
+        {
+          "id": "delivery",
+          "name": "Delivery",
+          "technology": "Browser prototype",
+          "detail": "The browser prototype and contract are in the repository. An on-chain deployment was not verified. API integration needs an appropriate server-side deployment setup."
+        }
+      ],
+      "stack": [
+        "Frontend: HTML and JavaScript",
+        "AI integration: Claude API prototype",
+        "Audit hashing: Browser Web Crypto (SHA-256)",
+        "Contract exploration: Solidity; deployment unverified"
+      ],
+      "filters": [
+        "AI",
+        "Frontend"
+      ]
+    },
+    {
+      "slug": "apex-stadium",
+      "name": "ApexPitch",
+      "category": "Web applications",
+      "summary": "A matchday dashboard for fans and staff.",
+      "description": "ApexPitch is an interactive stadium-operations simulation with separate fan and staff views. It presents crowd sectors, incidents, multilingual interface copy, and a simulated matchday assistant. Utilities generate incident briefs and accessibility-route information for the demonstrated scenarios.\n\nThe application uses React, TypeScript, TanStack, Vite, and Tailwind CSS. Crowd levels are seeded and assistant responses are predefined, making the project useful for exploring interface behavior and workflows. The presented experience is a simulation, not a connection to live stadium telemetry or a verified AI backend.",
+      "status": "Interactive simulation",
+      "year": "",
+      "tags": [
+        "React",
+        "TypeScript",
+        "TanStack",
+        "Vite"
+      ],
+      "tools": [
+        "React",
+        "TypeScript",
+        "TanStack",
+        "Vite",
+        "Tailwind CSS"
+      ],
+      "contributions": [
+        "The application contains seeded crowd levels, predefined assistant replies, and utility functions for incident briefs and accessibility routes."
+      ],
+      "deployment": "Source inspection shows a simulation interface; this entry does not describe real stadium telemetry or a verified live AI backend.",
+      "cloudFocus": "Application delivery, state management, and interface design.",
+      "repository": "https://github.com/bharath0757/apex-stadium-ai",
+      "demo": "",
+      "image": "",
+      "imageAlt": "",
+      "featured": false,
+      "visibility": "public",
+      "repoName": "apex-stadium-ai",
+      "reviewedAt": "2026-10-20",
+      "architecture": [
+        {
+          "id": "implementation",
+          "name": "Implementation",
+          "technology": "React / TypeScript / TanStack / Vite / Tailwind CSS",
+          "detail": "A stadium interface prototype with fan and staff views, multilingual copy, crowd sectors, incidents, and a simulated matchday assistant."
+        },
+        {
+          "id": "delivery",
+          "name": "Delivery",
+          "technology": "Interactive simulation",
+          "detail": "Source inspection shows a simulation interface; this entry does not describe real stadium telemetry or a verified live AI backend."
+        }
+      ],
+      "stack": [
+        "Frontend: React, TypeScript and TanStack",
+        "Styling: Tailwind CSS",
+        "Build tooling: Vite",
+        "Data behavior: Seeded simulation and predefined assistant replies"
+      ],
+      "filters": [
+        "Frontend"
+      ]
+    },
+    {
+      "slug": "gb-cinemas",
+      "name": "GB Cinemas",
+      "category": "Web applications",
+      "summary": "From seat selection to a booking summary.",
+      "description": "GB Cinemas is a movie-booking demonstration that guides a visitor through booking details, seat selection, ticket and food choices, and a confirmation page. Server-side validation checks submitted booking information, calculates a bill, and generates a booking identifier for the displayed result.\n\nPython and Flask implement the request flow and page rendering, while HTML, CSS, and JavaScript provide the booking interface. Vercel configuration is included and a production web deployment is available. The movie catalog is held in memory; the demo does not persist real reservations or process payments.",
+      "status": "Flask demo",
+      "year": "",
+      "tags": [
+        "Python",
+        "Flask",
+        "HTML",
+        "CSS"
+      ],
+      "tools": [
+        "Python",
+        "Flask",
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "contributions": [
+        "Flask validates booking input, calculates a bill, generates a booking identifier, and renders confirmation details."
+      ],
+      "deployment": "Vercel configuration is present. The implementation uses in-memory catalog data and does not persist real bookings or process payments.",
+      "cloudFocus": "Application delivery, state management, and interface design.",
+      "repository": "https://github.com/bharath0757/Movie_ticket_booking",
+      "demo": "https://movie-ticket-booking-zeta-three.vercel.app/",
+      "image": "",
+      "imageAlt": "",
+      "featured": true,
+      "visibility": "public",
+      "repoName": "Movie_ticket_booking",
+      "reviewedAt": "2026-10-20",
+      "architecture": [
+        {
+          "id": "implementation",
+          "name": "Implementation",
+          "technology": "Python / Flask / HTML / CSS / JavaScript",
+          "detail": "A movie-booking demonstration with form validation, seat selection, ticket and food pricing, and a confirmation page."
+        },
+        {
+          "id": "delivery",
+          "name": "Delivery",
+          "technology": "Flask demo",
+          "detail": "Vercel configuration is present. The implementation uses in-memory catalog data and does not persist real bookings or process payments."
+        }
+      ],
+      "stack": [
+        "Backend: Python and Flask",
+        "Frontend: HTML, CSS and JavaScript",
+        "Data: In-memory catalog and booking calculations",
+        "Delivery: Vercel"
+      ],
+      "filters": [
+        "Full Stack"
+      ]
+    },
+    {
+      "slug": "quiz-app",
+      "name": "Quizora · Browser Edition",
+      "category": "Web applications",
+      "summary": "A modular quiz built from web fundamentals.",
+      "description": "Quizora Browser Edition is a standalone quiz application with categories, difficulty options, hints, explanations, and locally saved progress. Question services filter and shuffle question pools and keep track of previously used questions. Separate modules handle rendering, storage, audio, and quiz logic.\n\nIt is built with HTML, CSS, and JavaScript and runs as static files over HTTP. Login names and progress are stored in localStorage rather than through server authentication. This browser edition is separate from the React and Supabase Quizora platform and demonstrates the fundamentals of client-side quiz state and persistence.",
+      "status": "Browser application",
+      "year": "",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "localStorage"
+      ],
+      "tools": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "localStorage"
+      ],
+      "contributions": [
+        "Question services build filtered, shuffled sets and track previously used questions. The app separates rendering, storage, audio, and quiz logic."
+      ],
+      "deployment": "Runs as static files served over HTTP. Login names and progress are stored locally in the browser, not through server authentication.",
+      "cloudFocus": "Application delivery, state management, and interface design.",
+      "repository": "https://github.com/bharath0757/Quiz-App",
+      "demo": "",
+      "image": "",
+      "imageAlt": "",
+      "featured": false,
+      "visibility": "public",
+      "repoName": "Quiz-App",
+      "reviewedAt": "2026-10-20",
+      "architecture": [
+        {
+          "id": "implementation",
+          "name": "Implementation",
+          "technology": "HTML / CSS / JavaScript / localStorage",
+          "detail": "A quiz application with categories, shuffled question pools, difficulty options, hints, answer explanations, and locally saved progress."
+        },
+        {
+          "id": "delivery",
+          "name": "Delivery",
+          "technology": "Browser application",
+          "detail": "Runs as static files served over HTTP. Login names and progress are stored locally in the browser, not through server authentication."
+        }
+      ],
+      "stack": [
+        "Frontend: HTML, CSS and JavaScript",
+        "State: Client-side quiz, rendering, audio and question services",
+        "Persistence: Browser localStorage",
+        "Delivery: Static HTTP hosting"
+      ],
+      "filters": [
+        "Frontend"
+      ]
+    },
+    {
+      "slug": "basic-calculator",
+      "name": "Python Calculator",
+      "category": "Learning labs",
+      "summary": "Four operations, one small Python program.",
+      "description": "Python Calculator is a command-line exercise supporting addition, subtraction, multiplication, and division. Individual arithmetic functions are connected to an input flow so a user can select an operation and supply values. A zero-division check handles an important arithmetic edge case.\n\nThe project uses Python and runs locally without a web frontend or database. It demonstrates functions, branching, console input, and basic error handling. More extensive numeric-input validation is a potential improvement; the project is presented at the scale of a focused learning exercise.",
+      "status": "Learning exercise",
+      "year": "",
+      "tags": [
+        "Python"
+      ],
+      "tools": [
+        "Python"
+      ],
+      "contributions": [
+        "Implemented arithmetic functions and a command-line input flow."
+      ],
+      "deployment": "A local Python exercise; numeric-input validation can be expanded.",
+      "cloudFocus": "Foundational programming, documentation, and version control.",
+      "repository": "https://github.com/bharath0757/basic-calculator",
+      "demo": "",
+      "image": "",
+      "imageAlt": "",
+      "featured": false,
+      "visibility": "public",
+      "repoName": "basic-calculator",
+      "reviewedAt": "2026-10-20",
+      "architecture": [
+        {
+          "id": "implementation",
+          "name": "Implementation",
+          "technology": "Python",
+          "detail": "A command-line calculator supporting addition, subtraction, multiplication, and division with a zero-division check."
+        },
+        {
+          "id": "delivery",
+          "name": "Delivery",
+          "technology": "Learning exercise",
+          "detail": "A local Python exercise; numeric-input validation can be expanded."
+        }
+      ],
+      "stack": [
+        "Language: Python",
+        "Interface: Command-line input and output",
+        "Logic: Arithmetic functions and zero-division handling"
+      ],
+      "filters": []
+    },
+    {
+      "slug": "currency-exchanger",
+      "name": "Currency Exchanger",
+      "category": "Learning labs",
+      "summary": "Practicing an external API request.",
+      "description": "Currency Exchanger is an early Python currency-conversion function. It builds parameters for an exchange-rate HTTP endpoint, reads the returned data, and formats a conversion result. The exercise illustrates the boundary between local program logic and a remote data service.\n\nThe reviewed source references requests without importing it and does not provide an executable entry point. It needs dependency setup, a runnable input flow, and API compatibility checks before use. The confirmed stack is Python and HTTP API integration; no working hosted converter is claimed.",
+      "status": "Incomplete exercise",
+      "year": "",
+      "tags": [
+        "Python",
+        "HTTP APIs"
+      ],
+      "tools": [
+        "Python",
+        "HTTP APIs"
+      ],
+      "contributions": [
+        "The source illustrates request parameters and response handling."
+      ],
+      "deployment": "The committed file references requests without importing it and has no executable entry point. It needs setup and API compatibility checks before use.",
+      "cloudFocus": "Foundational programming, documentation, and version control.",
+      "repository": "https://github.com/bharath0757/Currency-Exchanger",
+      "demo": "",
+      "image": "",
+      "imageAlt": "",
+      "featured": false,
+      "visibility": "public",
+      "repoName": "Currency-Exchanger",
+      "reviewedAt": "2026-10-20",
+      "architecture": [
+        {
+          "id": "implementation",
+          "name": "Implementation",
+          "technology": "Python / HTTP APIs",
+          "detail": "A Python currency-conversion function that builds a request to an exchange-rate endpoint and formats the returned result."
+        },
+        {
+          "id": "delivery",
+          "name": "Delivery",
+          "technology": "Incomplete exercise",
+          "detail": "The committed file references requests without importing it and has no executable entry point. It needs setup and API compatibility checks before use."
+        }
+      ],
+      "stack": [
+        "Language: Python",
+        "Integration: Exchange-rate HTTP endpoint",
+        "Dependency: requests is referenced; import and setup incomplete"
+      ],
+      "filters": []
+    },
+    {
+      "slug": "college-admission",
+      "name": "College Admission Form",
+      "category": "Learning labs",
+      "summary": "Designing a structured application form.",
+      "description": "College Admission Form is an HTML and CSS interface exercise that organizes personal, contact, academic, and course-selection details into a single form. Labeled inputs and grouped sections make the information structure explicit and provide practice with form semantics and page composition.\n\nThe project focuses on frontend markup and styling. It does not include an admissions backend, a database, or a persistent submission workflow. Its purpose is to demonstrate the structure of a user-facing application form rather than to collect real applications.",
+      "status": "HTML/CSS exercise",
+      "year": "",
+      "tags": [
+        "HTML",
+        "CSS"
+      ],
+      "tools": [
+        "HTML",
+        "CSS"
+      ],
+      "contributions": [
+        "Used labeled inputs, grouped form sections, and page styling to practice interface structure."
+      ],
+      "deployment": "A frontend learning exercise; no admissions backend or persistent submission workflow was found.",
+      "cloudFocus": "Foundational programming, documentation, and version control.",
+      "repository": "https://github.com/bharath0757/My-mini-site",
+      "demo": "",
+      "image": "",
+      "imageAlt": "",
+      "featured": false,
+      "visibility": "public",
+      "repoName": "My-mini-site",
+      "reviewedAt": "2026-10-20",
+      "architecture": [
+        {
+          "id": "implementation",
+          "name": "Implementation",
+          "technology": "HTML / CSS",
+          "detail": "A college admission form interface with personal, contact, academic, and course-selection fields."
+        },
+        {
+          "id": "delivery",
+          "name": "Delivery",
+          "technology": "HTML/CSS exercise",
+          "detail": "A frontend learning exercise; no admissions backend or persistent submission workflow was found."
+        }
+      ],
+      "stack": [
+        "Structure: HTML form elements and labeled inputs",
+        "Presentation: CSS",
+        "Backend: Not implemented"
+      ],
+      "filters": [
+        "Frontend"
+      ]
+    },
+    {
+      "slug": "playing-cards",
+      "name": "Playing Cards",
+      "category": "Learning labs",
+      "summary": "A small experiment in layout and composition.",
+      "description": "Playing Cards is a visual layout exercise that arranges card elements using HTML and CSS Flexbox. It focuses on alignment, spacing, and composition so repeated card elements can be organized as a coherent interface.\n\nThe implementation is a static presentation demo built with HTML, CSS, and Flexbox. It does not include a game engine, scoring, or multiplayer behavior. The learning outcome is the ability to build and align reusable visual elements with a flexible layout system.",
+      "status": "HTML/CSS exercise",
+      "year": "",
+      "tags": [
+        "HTML",
+        "CSS",
+        "Flexbox"
+      ],
+      "tools": [
+        "HTML",
+        "CSS",
+        "Flexbox"
+      ],
+      "contributions": [
+        "Practiced card alignment, visual composition, and flexible layout."
+      ],
+      "deployment": "Static learning demo; no card-game engine is claimed.",
+      "cloudFocus": "Foundational programming, documentation, and version control.",
+      "repository": "https://github.com/bharath0757/playing-cards-demo-site",
+      "demo": "",
+      "image": "",
+      "imageAlt": "",
+      "featured": false,
+      "visibility": "public",
+      "repoName": "playing-cards-demo-site",
+      "reviewedAt": "2026-10-20",
+      "architecture": [
+        {
+          "id": "implementation",
+          "name": "Implementation",
+          "technology": "HTML / CSS / Flexbox",
+          "detail": "A playing-card layout demonstration using HTML and CSS Flexbox."
+        },
+        {
+          "id": "delivery",
+          "name": "Delivery",
+          "technology": "HTML/CSS exercise",
+          "detail": "Static learning demo; no card-game engine is claimed."
+        }
+      ],
+      "stack": [
+        "Structure: HTML",
+        "Presentation: CSS and Flexbox",
+        "Game logic: Not implemented"
+      ],
+      "filters": [
+        "Frontend"
+      ]
+    },
+    {
+      "slug": "book-inventory",
+      "name": "Book Inventory",
+      "category": "Learning labs",
+      "summary": "Making a reading list easy to scan.",
+      "description": "Book Inventory is a static interface for presenting book information in a structured table. HTML defines the tabular content, while CSS provides visual hierarchy and status styling so readers can distinguish rows and categories.\n\nThe project demonstrates semantic table markup and visual organization. It does not include an inventory database, editing API, or live catalog updates. The scope is a frontend learning exercise rather than an operational stock-management application.",
+      "status": "HTML/CSS exercise",
+      "year": "",
+      "tags": [
+        "HTML",
+        "CSS"
+      ],
+      "tools": [
+        "HTML",
+        "CSS"
+      ],
+      "contributions": [
+        "Practiced tabular content and visual status styling."
+      ],
+      "deployment": "Static demo; no inventory database or editing backend was found.",
+      "cloudFocus": "Foundational programming, documentation, and version control.",
+      "repository": "https://github.com/bharath0757/Book-Inventory-demo-site",
+      "demo": "",
+      "image": "",
+      "imageAlt": "",
+      "featured": false,
+      "visibility": "public",
+      "repoName": "Book-Inventory-demo-site",
+      "reviewedAt": "2026-10-20",
+      "architecture": [
+        {
+          "id": "implementation",
+          "name": "Implementation",
+          "technology": "HTML / CSS",
+          "detail": "A book inventory interface built with an HTML table and CSS styling."
+        },
+        {
+          "id": "delivery",
+          "name": "Delivery",
+          "technology": "HTML/CSS exercise",
+          "detail": "Static demo; no inventory database or editing backend was found."
+        }
+      ],
+      "stack": [
+        "Structure: HTML table",
+        "Presentation: CSS and status styling",
+        "Data persistence: Not implemented"
+      ],
+      "filters": [
+        "Frontend"
+      ]
+    },
+    {
+      "slug": "product-landing",
+      "name": "SonicWave Product Landing Page",
+      "category": "Learning labs",
+      "summary": "A product story from features to pricing.",
+      "description": "SonicWave is a headphone product landing-page exercise that combines feature sections, navigation, a signup form, a video placeholder, and pricing cards. The page explores how a product story can be organized into sections that introduce features and lead toward a call to action.\n\nHTML supplies the structure and form markup, and CSS handles the presentation. The media and commercial content are demonstration material. There is no real store, checkout, payment processing, or verified subscription backend attached to the page.",
+      "status": "HTML/CSS exercise",
+      "year": "",
+      "tags": [
+        "HTML",
+        "CSS"
+      ],
+      "tools": [
+        "HTML",
+        "CSS"
+      ],
+      "contributions": [
+        "Practiced navigation, marketing-page composition, and form markup."
+      ],
+      "deployment": "Demo content and placeholder media are present; this is not a real store or checkout.",
+      "cloudFocus": "Foundational programming, documentation, and version control.",
+      "repository": "https://github.com/bharath0757/Product-Launching-page",
+      "demo": "",
+      "image": "",
+      "imageAlt": "",
+      "featured": false,
+      "visibility": "public",
+      "repoName": "Product-Launching-page",
+      "reviewedAt": "2026-10-20",
+      "architecture": [
+        {
+          "id": "implementation",
+          "name": "Implementation",
+          "technology": "HTML / CSS",
+          "detail": "A headphone landing-page exercise with feature sections, a signup form, a video placeholder, and pricing cards."
+        },
+        {
+          "id": "delivery",
+          "name": "Delivery",
+          "technology": "HTML/CSS exercise",
+          "detail": "Demo content and placeholder media are present; this is not a real store or checkout."
+        }
+      ],
+      "stack": [
+        "Structure: HTML sections, navigation and form markup",
+        "Presentation: CSS",
+        "Commerce: Demo content; no checkout backend"
+      ],
+      "filters": [
+        "Frontend"
+      ]
+    },
+    {
+      "slug": "pulseai",
+      "name": "PulseAI",
+      "category": "Plans & archives",
+      "summary": "Planning a stadium intelligence platform.",
+      "description": "PulseAI is a documented architecture for a stadium assistant and live-simulation experience. The README describes an Express and Socket.IO backend, a React interface, Gemini integration, testing, and accessibility considerations. It captures the intended responsibilities of the proposed system.\n\nThe reviewed default branch contains documentation rather than the frontend and backend folders described in that documentation. Those technologies are therefore identified as proposed, not as a verified implemented stack. This entry represents architecture and planning work; the repository does not currently establish a runnable application.",
+      "status": "Documentation only",
+      "year": "",
+      "tags": [
+        "Architecture",
+        "Documentation"
+      ],
+      "tools": [
+        "Architecture",
+        "Documentation"
+      ],
+      "contributions": [
+        "The README describes the proposed backend, frontend, testing, and accessibility approach."
+      ],
+      "deployment": "The reviewed default branch contains documentation only; the backend and frontend folders described in it are absent. The implementation from the earlier resume could not be verified in this repository.",
+      "cloudFocus": "Foundational programming, documentation, and version control.",
+      "repository": "https://github.com/bharath0757/Pulse-AI_claude",
+      "demo": "",
+      "image": "",
+      "imageAlt": "",
+      "featured": false,
+      "visibility": "public",
+      "repoName": "Pulse-AI_claude",
+      "reviewedAt": "2026-10-20",
+      "architecture": [
+        {
+          "id": "implementation",
+          "name": "Implementation",
+          "technology": "Architecture / Documentation",
+          "detail": "Documentation for a stadium assistant and live-simulation architecture using Express, Socket.IO, React, and Gemini."
+        },
+        {
+          "id": "delivery",
+          "name": "Delivery",
+          "technology": "Documentation only",
+          "detail": "The reviewed default branch contains documentation only; the backend and frontend folders described in it are absent. The implementation from the earlier resume could not be verified in this repository."
+        }
+      ],
+      "stack": [
+        "Delivered work: Architecture documentation",
+        "Proposed frontend: React",
+        "Proposed backend: Express and Socket.IO",
+        "Proposed AI integration: Gemini API",
+        "Implementation status: Application source absent from reviewed branch"
+      ],
+      "filters": [
+        "AI"
+      ]
+    },
+    {
+      "slug": "smart-waste",
+      "name": "Smart Waste Management",
+      "category": "Plans & archives",
+      "summary": "An early smart-waste project repository.",
+      "description": "Smart Waste Management is an early project repository containing a title README and a license. It provides a starting point for documenting a waste-management idea, but the reviewed files do not explain a complete application workflow.\n\nThere is no confirmed runtime, frontend framework, backend, database, or runnable application source in the reviewed repository. The entry is retained as project planning work. Implementation details and a technology stack can be added when the corresponding source is available.",
+      "status": "README only",
+      "year": "",
+      "tags": [
+        "Project planning"
+      ],
+      "tools": [
+        "Project planning"
+      ],
+      "contributions": [
+        "Project repository created; implementation details are not available in the reviewed files."
+      ],
+      "deployment": "No runnable application source is present.",
+      "cloudFocus": "Foundational programming, documentation, and version control.",
+      "repository": "https://github.com/bharath0757/Smart-Waste-Management",
+      "demo": "",
+      "image": "",
+      "imageAlt": "",
+      "featured": false,
+      "visibility": "public",
+      "repoName": "Smart-Waste-Management",
+      "reviewedAt": "2026-10-20",
+      "architecture": [
+        {
+          "id": "implementation",
+          "name": "Implementation",
+          "technology": "Project planning",
+          "detail": "An early repository currently containing a title README and license."
+        },
+        {
+          "id": "delivery",
+          "name": "Delivery",
+          "technology": "README only",
+          "detail": "No runnable application source is present."
+        }
+      ],
+      "stack": [
+        "Delivered work: README and license",
+        "Technology stack: Not established by the available source",
+        "Implementation status: Planning stage; no runnable application"
+      ],
+      "filters": []
+    }
+  ],
+  "skills": [
+    {
+      "name": "Cloud foundations",
+      "label": "Learning & applied training",
+      "items": [
+        "AWS EC2",
+        "S3",
+        "IAM",
+        "Lambda",
+        "IaaS / PaaS / SaaS",
+        "Google Cloud Run"
+      ],
+      "evidence": "AWS Skill Builder training and guided cloud internship modules."
+    },
+    {
+      "name": "Build & deploy",
+      "label": "Project experience",
+      "items": [
+        "Docker",
+        "Git",
+        "GitHub",
+        "Vercel",
+        "Python",
+        "FastAPI"
+      ],
+      "evidence": "Containerization in CrimeLens AI and application deployments on Vercel."
+    },
+    {
+      "name": "Applications & data",
+      "label": "Project experience",
+      "items": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Neo4j",
+        "ChromaDB"
+      ],
+      "evidence": "React interfaces, Python APIs, and database-backed projects including CrimeLensAI and Quizora."
+    },
+    {
+      "name": "AI integration",
+      "label": "Project experience",
+      "items": [
+        "Claude API",
+        "Gemini API",
+        "NVIDIA API",
+        "Hermes",
+        "Codex",
+        "LangChain",
+        "Prompt engineering"
+      ],
+      "evidence": "NLP entity extraction in CrimeLensAI, document processing in ForgeIQ, and API integration in CityPulse."
+    }
+  ],
+  "journey": [
+    {
+      "title": "B.Tech · Computer Science & Engineering",
+      "organization": "GMRIT, Rajam",
+      "period": "2025 - 2029 (expected)",
+      "description": "Computer Science undergraduate and scholarship recipient.",
+      "kind": "Education"
+    },
+    {
+      "title": "Cloud Computing Virtual Intern",
+      "organization": "Corizo (IIT Bombay's Mood Indigo) · Remote",
+      "period": "Nov 2025 - Dec 2025",
+      "description": "Completed an intensive 1-month Cloud Computing virtual internship covering cloud service models (IaaS, PaaS, SaaS), virtualization, and foundational AWS infrastructure. Worked on compute provisioning, storage configuration, networking boundaries, and containerized deployment workflows with consistent diligence and technical problem-solving.",
+      "kind": "Virtual internship",
+      "certificate": "assets/certificates/certificate-89757653-fe11-4801-9bf0-28e34c476ebb.pdf"
+    }
+  ],
+  "training": [
+    {
+      "title": "Cloud Computing Internship",
+      "provider": "Corizo (IIT Bombay's Mood Indigo)",
+      "type": "Internship certificate",
+      "date": "2025-12-05",
+      "credentialId": "CRZ136130",
+      "certificate": "assets/certificates/certificate-89757653-fe11-4801-9bf0-28e34c476ebb.pdf",
+      "certificateFile": "Corizo_Cloud_Computing_Internship_Certificate.pdf"
+    },
+    {
+      "title": "Cloud Computing Training",
+      "provider": "Corizo (IIT Bombay's Mood Indigo)",
+      "type": "Training certificate",
+      "date": "2025-12-05",
+      "credentialId": "CRZ134383",
+      "certificate": "assets/certificates/certificate-571f0736-5be7-4bb6-91dc-0685066240ec.pdf",
+      "certificateFile": "Corizo_Cloud_Computing_Training_Certificate.pdf"
+    },
+    {
+      "title": "Cloud Practitioner learning path",
+      "provider": "AWS Skill Builder",
+      "type": "Training",
+      "certificate": "assets/certificates/certificate-7821b80f-0b68-4516-9d5a-318369afa641.pdf",
+      "certificateFile": "Lab.pdf"
+    },
+    {
+      "title": "Cloud Computing",
+      "provider": "Unstop",
+      "type": "Training",
+      "certificate": "assets/certificates/certificate-0e429f74-32d3-4a82-a694-a5b34a7d1236.pdf",
+      "certificateFile": "Cloud Unstop.pdf"
+    },
+    {
+      "title": "Python",
+      "provider": "freeCodeCamp ",
+      "type": "Training",
+      "certificate": "assets/certificates/certificate-3422cb0e-6014-4280-bd53-c73aaa965c6a.pdf",
+      "certificateFile": "freecodecamp.org_certification_bharath_757_python-v9.pdf"
+    },
+    {
+      "title": "Claude 101",
+      "provider": "Anthropic",
+      "type": "Course certificate",
+      "date": "2026-05-06",
+      "credentialId": "6irbfekcbgiz",
+      "certificate": "assets/certificates/certificate-82e6da59-2851-41a9-b649-0dadb0dbeaff.pdf",
+      "certificateFile": "Claude 101.pdf"
+    },
+    {
+      "title": "Python Challenge Series: Solve Real-World Problems",
+      "provider": "L&T",
+      "type": "Course certificate",
+      "date": "",
+      "credentialId": "",
+      "certificate": "assets/certificates/certificate-1217ed50-7064-49ba-b83f-3698b7664fb8.pdf",
+      "certificateFile": "Python Challenge Series_ Solve Real-World Problems.pdf"
+    },
+    {
+      "title": "Web Development Fundamentals: HTML, CSS, and JavaScript",
+      "provider": "L&T",
+      "type": "Course certificate",
+      "date": "",
+      "credentialId": "",
+      "certificate": "assets/certificates/certificate-10fcbac6-ac4e-4298-946f-a4f3e6d184b9.pdf",
+      "certificateFile": "Web Development Fundamentals_ HTML, CSS, and JavaScript.pdf"
+    },
+    {
+      "title": "AI Fluency for Students",
+      "provider": "Anthropic",
+      "type": "Training",
+      "date": "",
+      "credentialId": "",
+      "certificate": "assets/certificates/certificate-04b1eda8-43ef-4cde-a3ee-c9f6d790df42.pdf",
+      "certificateFile": "Claude 2.pdf"
+    },
+    {
+      "title": "AWS Cloud Practitioner Essentials",
+      "provider": "AWS Training & Certification",
+      "type": "Training",
+      "date": "2026-10-12",
+      "certificate": "assets/certificates/certificate-ee2d3b16-db8b-46ea-bfe8-092894d4335e.pdf",
+      "certificateFile": "Cloud Practitioner.pdf"
+    }
+  ],
+  "competitions": [
+    {
+      "name": "Code Vipassana S15: Agentic Data Cloud in Action & Evaluation",
+      "organizer": "Google Developer Groups Cloud · Kochi",
+      "category": "Code Vipassana",
+      "result": "Outstanding Performance",
+      "description": "Awarded Outstanding Performance distinction by GDG Cloud Kochi in Season 15 of Code Vipassana, recognizing proficiency and skill in building Agentic Data Cloud workflows, autonomous agents, and model evaluation on Google Cloud.",
+      "date": "",
+      "link": "",
+      "certificate": "assets/certificates/certificate-632c5eea-17b6-4699-b47f-7d73d2f1d49f.jpg",
+      "thumbnail": "assets/certificates/certificate-632c5eea-17b6-4699-b47f-7d73d2f1d49f.jpg",
+      "certificateFile": "GDG_Cloud_Kochi_Code_Vipassana_Season_15_Agentic_Data_Cloud.jpg"
+    },
+    {
+      "name": "Code Vipassana S14: Building Serverless Data Agents",
+      "organizer": "Google Developer Groups Cloud · Kochi",
+      "category": "Code Vipassana",
+      "result": "Outstanding Performance",
+      "description": "Awarded distinction for extraordinary mastery and dedication in Season 14 of Code Vipassana by GDG Cloud Kochi, architecting and deploying serverless data agents and event-driven systems on Google Cloud.",
+      "date": "",
+      "link": "",
+      "certificate": "assets/certificates/certificate-152e9a83-d152-4d1a-9921-468fd324e90f.jpg",
+      "thumbnail": "assets/certificates/certificate-152e9a83-d152-4d1a-9921-468fd324e90f.jpg",
+      "certificateFile": "GDG_Cloud_Kochi_Code_Vipassana_Season_14_Serverless_Data_Agents.jpg"
+    },
+    {
+      "name": "Code Vipassana S13: Postgres Compatible AI Applications",
+      "organizer": "Google Developer Groups Cloud · Kochi",
+      "category": "Code Vipassana",
+      "result": "Outstanding Performance",
+      "description": "Recognized for Outstanding Performance in Season 13 of Code Vipassana by GDG Cloud Kochi, demonstrating hands-on expertise building 100% PostgreSQL-compatible AI applications with Google Cloud (AlloyDB, Cloud SQL, and GenAI).",
+      "date": "",
+      "link": "",
+      "certificate": "assets/certificates/certificate-3e738f5d-e4cc-45b2-b0f6-20a4d62ea136.jpg",
+      "thumbnail": "assets/certificates/certificate-3e738f5d-e4cc-45b2-b0f6-20a4d62ea136.jpg",
+      "certificateFile": "GDG_Cloud_Kochi_Code_Vipassana_Season_13_Postgres_AI.jpg"
+    },
+    {
+      "name": "Bharatiya Antariksh Hackathon 2026",
+      "organizer": "ISRO · powered by Hack2skill",
+      "category": "Hackathon",
+      "result": "Idea submission",
+      "description": "Participated and successfully submitted an idea addressing real-world space challenges. Certificate ID: 2026H2S06BAH-P04069.",
+      "date": "",
+      "link": "",
+      "certificate": "assets/certificates/certificate-5eabbc20-ae68-4fad-a503-8a8b84cc6b6b.pdf",
+      "thumbnail": "",
+      "certificateFile": "2026H2S06BAH-P04069.pdf"
+    },
+    {
+      "name": "HackYatra",
+      "organizer": "HackYatra · powered by GVMC · venue partner NSRIT",
+      "category": "Hackathon",
+      "result": "Team lead · Participant",
+      "description": "Led TEAM ZERO LATENCY from GMRIT in the HackYatra hackathon. Certificate ID: HY26-81F0F5.",
+      "date": "",
+      "link": "",
+      "certificate": "assets/certificates/certificate-f86b1894-add6-482f-b050-8f7f49b7ebe9.pdf",
+      "thumbnail": "",
+      "certificateFile": "GURRAM_BHARATH.pdf"
+    },
+    {
+      "name": "Adobe University Hackathon",
+      "organizer": "Adobe",
+      "category": "Hackathon",
+      "result": "Participant",
+      "description": "Participated in the Adobe University Hackathon representing GMR Institute of Technology.",
+      "date": "",
+      "link": "",
+      "certificate": "assets/certificates/certificate-64d2e85c-439a-4f15-8034-983e7f0e293b.pdf",
+      "thumbnail": "",
+      "certificateFile": "Adobe.pdf"
+    },
+    {
+      "name": "Project Viksit Bharat 2026",
+      "organizer": "Frontend Arena",
+      "category": "Hackathon",
+      "result": "Stage 1 participation",
+      "description": "Participated as Team Zero latency in the 48-hour Ideation & Solution Design stage of the national-level innovation hackathon.",
+      "date": "",
+      "link": "",
+      "certificate": "assets/certificates/certificate-4d7c706e-9e43-4f0f-8a41-e548e46cd455.jpg",
+      "thumbnail": "assets/certificates/certificate-4d7c706e-9e43-4f0f-8a41-e548e46cd455.jpg",
+      "certificateFile": "project vikasith.jpg"
+    },
+    {
+      "name": "ELEVATE 2026",
+      "organizer": "Ideakode",
+      "category": "Hackathon",
+      "result": "Participant",
+      "description": "Participated as Team bharathgurram0757 representing GMRIT; received a certificate of appreciation.",
+      "date": "",
+      "link": "",
+      "certificate": "assets/certificates/certificate-09455505-54df-4ffb-84b3-98d8e241fb77.jpg",
+      "thumbnail": "assets/certificates/certificate-09455505-54df-4ffb-84b3-98d8e241fb77.jpg",
+      "certificateFile": "Hackathon elevate .jpeg"
+    },
+    {
+      "name": "QuizOff 2026: India’s Biggest AI Quiz",
+      "organizer": "CampusCrew · hosted on Unstop",
+      "category": "Quiz",
+      "result": "Participant",
+      "description": "Competed in the AI quiz organised by CampusCrew.",
+      "date": "2026-07-19",
+      "link": "",
+      "certificate": "assets/certificates/certificate-d5ce5eaa-5887-453d-823e-93a7f33e9d93.png",
+      "thumbnail": "assets/certificates/certificate-d5ce5eaa-5887-453d-823e-93a7f33e9d93.png",
+      "certificateFile": "campus crew.png"
+    },
+    {
+      "name": "Unstop Quizverse 2026",
+      "organizer": "Unstop",
+      "category": "Quiz",
+      "result": "Participant",
+      "description": "Participated in the Tagline Challenge of Unstop Quizverse 2026.",
+      "date": "",
+      "link": "",
+      "certificate": "assets/certificates/certificate-4dfd620f-4892-42ab-82ee-1a8fb061e177.pdf",
+      "thumbnail": "",
+      "certificateFile": "unstop Quiz.pdf"
+    },
+    {
+      "name": "Microsoft Learn AI & Copilot Learning Workshop",
+      "organizer": "Microsoft Learn Student Ambassador",
+      "category": "Workshop",
+      "result": "Participant",
+      "description": "Participated in the AI & Copilot learning workshop representing GMRIT.",
+      "date": "",
+      "link": "",
+      "certificate": "assets/certificates/certificate-a17d0206-66fa-4421-b536-8433e6cbde11.pdf",
+      "thumbnail": "",
+      "certificateFile": "Microsoft AI.pdf"
+    },
+    {
+      "name": "Top Prompt Creator-Pitch Night Edition",
+      "organizer": "Google",
+      "category": "Prompt Wars",
+      "date": "2026-06-13",
+      "result": "3rd ",
+      "description": "One of the top prompt war competitions conducted , presented my idea to the Judges in a pitch night and awarded the 2nd runners up prize",
+      "certificate": "assets/certificates/certificate-e02784cf-7228-438f-a1b1-a80523ebaf6d.pdf",
+      "thumbnail": "",
+      "certificateFile": "Gurram Bharath - Challengers.pdf",
+      "link": ""
+    },
+    {
+      "name": "Top Prompt Creator-Pitch Night Edition (Lyria Edition)",
+      "organizer": "Google",
+      "category": "Prompt Wars",
+      "date": "",
+      "result": "3rd",
+      "description": "Competition is to create best theme music using Gemini Lyria and got awarded the 2nd runners up prize for my music",
+      "certificate": "assets/certificates/certificate-4641219d-db74-47ab-90e5-7f4c3792a992.pdf",
+      "thumbnail": "",
+      "certificateFile": "Challengers Lyria 3rd .pdf",
+      "link": ""
+    }
+  ],
+  "competitionIntro": "Ideas submitted. Teams led. New things learned. Explore the challenges and learning experiences shaping my journey into cloud engineering.",
+  "certificateReview": [
+    {
+      "file": "Challengers Lyria 3rd .pdf",
+      "note": "Recipient and 13 June 2026 are readable. Event and result need visual verification."
+    },
+    {
+      "file": "Gurram Bharath - Challengers.pdf",
+      "note": "Recipient and 13 June 2026 are readable. Check event, result, and whether this overlaps another certificate."
+    },
+    {
+      "file": "NIT C AI WS.pdf",
+      "note": "Image-only PDF: event, organizer, and date need visual verification."
+    },
+    {
+      "file": "prompt wars.pdf",
+      "note": "Image-only PDF: event, organizer, and result need visual verification."
+    },
+    {
+      "file": "Claude 2.pdf",
+      "note": "Only the recipient is readable. Confirm the exact course title, issuer, and date before creating its entry."
+    }
+  ]
+}

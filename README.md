@@ -1,10 +1,16 @@
-# Bharath Gurram - Cloud Lab
+# Bharath Gurram — Cloud Lab
 
 Cloud engineering portfolio with **19 projects**, Quizora in selected work, project technology stacks and live/source links, Resume/CV downloads, recruiter quick view, project filters, certificate entries, photo galleries, daylight/night themes, drifting clouds, and motion controls.
 
-## Deploy
+## Deploy anywhere
 
-Read **[DEPLOYMENT.md](DEPLOYMENT.md)** for Vercel import and the one-time GitHub App setup. Import this repository at its root, framework **Other**, production branch **main**, Node.js **24.x**. The tracked configuration runs tests, builds, and checks before deployment. Do not commit secrets; see `.env.example`.
+Read **[DEPLOYMENT.md](DEPLOYMENT.md)** for detailed guides across all platforms:
+- **Local laptop / workstation**: `npm run dev` (instant disk save & rebuild)
+- **Vercel**: zero configuration via `vercel.json`
+- **Docker / Docker Compose**: `docker compose up -d --build` (runs on `PORT=8080`)
+- **Cloud Containers**: Google Cloud Run, AWS App Runner / ECS, Railway, Render, Fly.io via container image
+
+Import this repository at its root, Node.js **24.x**. The tracked configuration runs tests, builds, and checks before deployment. Do not commit secrets; see `.env.example`.
 
 ## Owner-only online studio
 
@@ -62,4 +68,3 @@ The checker validates local links, anchors, social-image paths, and generated Ja
 The build replaces only `dist/`. Keep original files outside it. Generated output, credentials, logs, and local provider state are ignored by Git.
 
 Motion respects reduced-motion settings and the pause button. Content remains readable without animation or JavaScript. Project artwork is labeled as illustration; real photos replace it after upload. Set **Published site URL** to the final HTTPS address for absolute social-image and canonical URLs. No domain is assumed.
-

@@ -1,0 +1,13 @@
+services:
+  portfolio:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+      # Uncomment and set all four to enable the owner editor:
+      # EDITOR_ORIGIN: "https://your-portfolio.example.com"
+      # GITHUB_CLIENT_ID: ""
+      # GITHUB_CLIENT_SECRET: ""
+      # EDITOR_SESSION_SECRET: ""
+    restart: unless-stopped
