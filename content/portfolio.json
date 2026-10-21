@@ -50,7 +50,7 @@
       "contributions": [
         "The README identifies my lead area as entity extraction: NLP, fuzzy matching, and entity resolution. The wider application is a team project."
       ],
-      "deployment": "Docker Compose defines the frontend, API, extraction, graph, ingestion, audit services, and databases. Render and Vercel deployment configurations are present; a live deployment was not tested.",
+      "deployment": "The local Compose configuration defines the web, case API, extraction, ingestion, graph, audit, PostgreSQL, Neo4j, and migration services. The committed Render configuration separates backend services and uses an external Neo4j connection; the frontend has Vercel configuration. The web demo link is retained, but successful backend rollout and real workflow execution were not verified here.",
       "cloudFocus": "Service boundaries, data stores, configuration, and deployment workflows.",
       "repository": "https://github.com/bharath0757/CrimeLensAI",
       "demo": "https://crime-lens-ai-two.vercel.app/",
@@ -62,28 +62,52 @@
       "reviewedAt": "2026-10-20",
       "architecture": [
         {
-          "id": "interface",
-          "name": "Interface",
-          "technology": "React + TypeScript + Vite",
-          "detail": "Investigator-facing case intake, network analysis, and audit views."
+          "id": "web",
+          "name": "Web interface",
+          "technology": "React + Vite",
+          "detail": "Case intake and investigation views. The local web container exposes port 5173 on loopback by default."
+        },
+        {
+          "id": "api",
+          "name": "Case gateway",
+          "technology": "FastAPI",
+          "detail": "Coordinates the service calls and relational case storage. Starts after migration success and dependency health checks."
+        },
+        {
+          "id": "ingestion",
+          "name": "Ingestion",
+          "technology": "FastAPI",
+          "detail": "Validates incoming evidence and is configured to call the case API over the internal Compose network."
         },
         {
           "id": "extraction",
-          "name": "Extraction",
-          "technology": "FastAPI + spaCy + regex",
-          "detail": "My documented module lead area: entity extraction and resolution, with confidence scores and source offsets."
+          "name": "Entity extraction",
+          "technology": "spaCy + patterns",
+          "detail": "My documented module lead area: extraction, normalization, fuzzy matching, and entity resolution with confidence fields and source offsets."
         },
         {
-          "id": "data",
-          "name": "Data & audit",
-          "technology": "PostgreSQL + Neo4j",
-          "detail": "Relational case storage, cross-case graph relationships, and a hash-chained audit service."
+          "id": "graph",
+          "name": "Graph service",
+          "technology": "FastAPI + Neo4j driver",
+          "detail": "Links case entities and queries the graph. The local stack uses the Neo4j service; the Render configuration supplies an external Neo4j connection."
         },
         {
-          "id": "delivery",
-          "name": "Delivery",
-          "technology": "Docker Compose",
-          "detail": "Separately containerized services with health checks. Render and Vercel configurations are provided."
+          "id": "ledger",
+          "name": "Audit ledger",
+          "technology": "FastAPI + hash chain",
+          "detail": "Records auditable changes and uses its own database role. Waits for migrations before starting."
+        },
+        {
+          "id": "postgres",
+          "name": "Relational storage",
+          "technology": "PostgreSQL",
+          "detail": "Case records and ledger persistence, with distinct runtime roles and a named data volume."
+        },
+        {
+          "id": "neo4j",
+          "name": "Graph storage",
+          "technology": "Neo4j",
+          "detail": "Cross-case relationships persisted in the local Compose graph volume."
         }
       ],
       "stack": [
@@ -97,7 +121,89 @@
         "Cloud",
         "AI",
         "Full Stack"
-      ]
+      ],
+      "caseStudy": {
+        "problem": "Case reports recorded in isolation make it difficult to recognise repeated people, phone numbers, vehicles, and payment identifiers. This team prototype explores extracting those references from evidence, linking related cases, and retaining source traceability for review.",
+        "ownership": "The current README identifies bharath0757 as the lead for entity extraction, fuzzy matching, and entity resolution. The frontend, orchestration, graph, and audit services have other documented module leads. My contribution is presented within that shared team architecture.",
+        "implementation": [
+          "A FastAPI extraction service combines spaCy NER and deterministic patterns. Its response includes entity types, normalized values, confidence fields, and offsets into the original source text.",
+          "Normalization and resolution connect equivalent references while keeping evidence locations available. The committed extraction tests check phone and vehicle variants, source offsets, type separation, and deterministic canonical identifiers.",
+          "The case gateway coordinates ingestion, extraction, graph analysis, and the audit ledger. PostgreSQL stores case and audit records; the graph service uses Neo4j. These are separate service responsibilities, not one extraction module.",
+          "Compose gates API startup on successful migrations and healthy internal services. The extraction health check requires a loaded spaCy model, rather than accepting only an HTTP response."
+        ],
+        "challenges": [
+          "Similar names can refer to different people. Fuzzy matches need review; an extracted relationship is not an established fact.",
+          "Normalization must preserve offsets into the original text. The tests compare returned slices with the source rather than treating normalized values as the source evidence.",
+          "A live gateway does not prove downstream services are healthy. Dependency checks and an end-to-end evidence workflow are separate release checks."
+        ],
+        "testing": "Reviewed the committed extraction test file and CI workflow on 21 Oct 2026. Tests cover normalization, source offsets, resolution, response shape, and health fields. CI defines frontend and Python suites plus an isolated Compose integration job. These source checks do not establish a passing run or a successful production workflow; the services were not executed in this portfolio review.",
+        "limitations": "This is a collaborative prototype. No operational police integration, production availability, model-accuracy benchmark, or court admissibility is claimed. The public web link does not prove backend readiness. Cloud rollout, service monitoring, and production recovery still require deployment-specific verification.",
+        "evidence": [
+          {
+            "label": "Architecture and module ownership",
+            "url": "https://github.com/bharath0757/CrimeLensAI/blob/main/README.md"
+          },
+          {
+            "label": "Extraction test cases",
+            "url": "https://github.com/bharath0757/CrimeLensAI/blob/main/services/entity-extraction-service/tests/test_extraction.py"
+          },
+          {
+            "label": "Container configuration",
+            "url": "https://github.com/bharath0757/CrimeLensAI/blob/main/docker-compose.yml"
+          },
+          {
+            "label": "CI and integration workflow",
+            "url": "https://github.com/bharath0757/CrimeLensAI/blob/main/.github/workflows/ci.yml"
+          },
+          {
+            "label": "Render and Vercel release checks",
+            "url": "https://github.com/bharath0757/CrimeLensAI/blob/main/deployment/render/README.md"
+          }
+        ]
+      },
+      "architectureEdges": [
+        {
+          "from": "web",
+          "to": "api",
+          "label": "Case API requests"
+        },
+        {
+          "from": "api",
+          "to": "ingestion",
+          "label": "Evidence ingestion"
+        },
+        {
+          "from": "api",
+          "to": "extraction",
+          "label": "Entity processing"
+        },
+        {
+          "from": "api",
+          "to": "graph",
+          "label": "Relationship analysis"
+        },
+        {
+          "from": "api",
+          "to": "ledger",
+          "label": "Audit operations"
+        },
+        {
+          "from": "api",
+          "to": "postgres",
+          "label": "Case storage"
+        },
+        {
+          "from": "ledger",
+          "to": "postgres",
+          "label": "Audit storage"
+        },
+        {
+          "from": "graph",
+          "to": "neo4j",
+          "label": "Graph queries"
+        }
+      ],
+      "architectureNote": "Local application topology based on the README and Compose source reviewed 21 Oct 2026. Lines describe application responsibilities; migration and health-check startup dependencies are documented in the deployment lab. This is not a verified cloud network."
     },
     {
       "slug": "forge-iq",
@@ -158,7 +264,33 @@
         "Cloud",
         "AI",
         "Full Stack"
-      ]
+      ],
+      "caseStudy": {
+        "problem": "Industrial specifications arrive in inconsistent documents and supplier catalogs. ForgeIQ explores turning that material into normalized product records while keeping evidence visible for conflict review and export.",
+        "ownership": "The repository implementation was reviewed, but a module-by-module personal ownership record was not available. The implementation details below describe the project; they do not imply sole authorship of every component.",
+        "implementation": [
+          "The documented Next.js interface exposes catalog, product-twin, evidence, review, pipeline, and delivery views. FastAPI and SQLAlchemy provide the backend boundary.",
+          "Document ingestion, deterministic extraction, normalization, validation, confidence signals, and conflict grouping form an evidence-oriented pipeline.",
+          "Compose defines a PostgreSQL/pgvector service, FastAPI backend, and frontend build configuration. A deterministic extraction provider is the documented default; optional model providers require configuration."
+        ],
+        "challenges": [
+          "Supplier values can conflict. Evidence references and human review preserve the distinction between a candidate value and a reviewed one.",
+          "Heuristic normalization is not official benchmark accuracy. The README says the official reference workbooks were unavailable.",
+          "A committed container definition is not proof of a clean deployment. Build paths, configuration, and data migrations still need execution checks."
+        ],
+        "testing": "The reviewed README documents a backend pytest suite, frontend lint/build commands, and an evaluation runner. No suite was executed in this portfolio review. Reported demo and heuristic evaluation metrics are intentionally not reproduced as independently verified accuracy results.",
+        "limitations": "A full-stack prototype. Official benchmark accuracy is unavailable; demo fixtures and heuristic rules are documented. Container startup, backend connectivity from the retained web link, production throughput, and availability were not verified here.",
+        "evidence": [
+          {
+            "label": "Pipeline, validation instructions, and benchmark limits",
+            "url": "https://github.com/bharath0757/Forge_IQ/blob/main/README.md"
+          },
+          {
+            "label": "Container definitions",
+            "url": "https://github.com/bharath0757/Forge_IQ/blob/main/docker-compose.yml"
+          }
+        ]
+      }
     },
     {
       "slug": "floodguard",
@@ -197,16 +329,28 @@
       "reviewedAt": "2026-10-20",
       "architecture": [
         {
-          "id": "implementation",
-          "name": "Implementation",
-          "technology": "React / TypeScript / FastAPI / PostGIS / Redis / Docker",
-          "detail": "A civic flood-management prototype with map interfaces, risk zones, reports, shelter data, alerts, and a Python API."
+          "id": "web",
+          "name": "Web",
+          "technology": "React + TypeScript",
+          "detail": "Citizen and command-center interfaces; the configured web service depends on the API."
         },
         {
-          "id": "delivery",
-          "name": "Delivery",
-          "technology": "Multi-service prototype",
-          "detail": "Compose defines web, API, PostGIS, and Redis services. Root documentation includes older HackYatra planning content; this summary follows the current application source. No emergency-use or operational deployment claim is made."
+          "id": "api",
+          "name": "API",
+          "technology": "FastAPI",
+          "detail": "Versioned API routes, CORS, request IDs, and error handling. Current readiness responses are fixed values."
+        },
+        {
+          "id": "database",
+          "name": "Spatial data",
+          "technology": "PostGIS",
+          "detail": "Geospatial relational storage with a named volume and pg_isready check."
+        },
+        {
+          "id": "redis",
+          "name": "Service dependency",
+          "technology": "Redis",
+          "detail": "A configured Redis service with a named volume and ping health check; operational use was not exercised here."
         }
       ],
       "stack": [
@@ -219,7 +363,55 @@
       "filters": [
         "Cloud",
         "Full Stack"
-      ]
+      ],
+      "caseStudy": {
+        "problem": "Flood information is difficult to interpret when maps, reports, shelters, and alerts are disconnected. FloodGuard explores a common civic interface for citizen reports and command-center workflows, with geospatial data behind it.",
+        "ownership": "The repository implementation was reviewed, but a module-by-module personal ownership record was not available. The implementation details below describe the project; they do not imply sole authorship of every component.",
+        "implementation": [
+          "React and TypeScript provide map and operational views. The existing repository review identifies citizen reports, risk zones, shelters, alerts, and scenario components.",
+          "A FastAPI application mounts a versioned API router, CORS handling, response compression, request identifiers, and a shared error handler.",
+          "Compose defines web, API, PostGIS, and Redis services. The API waits on database and Redis health checks; the stateful services use named volumes."
+        ],
+        "challenges": [
+          "The root documentation includes older planning material. The portfolio distinguishes the current application source from those earlier plans.",
+          "The current /ready handler returns fixed true values for database and Redis. It must be replaced with real dependency probes before it can be trusted as readiness evidence.",
+          "Risk-zone and simulation interfaces require independent validation before use in an actual emergency."
+        ],
+        "testing": "Reviewed the API entry point, dependency manifest, and Compose file on 21 Oct 2026. PostGIS uses pg_isready and Redis uses redis-cli ping in Compose. The manifest includes pytest tooling, but the backend tests, database operations, and emergency scenarios were not executed or validated in this review.",
+        "limitations": "A multi-service civic prototype with a retained web demo link. No validated forecast accuracy, live municipal integration, or operational emergency deployment is claimed. Runtime readiness and backend connectivity remain to be verified; the fixed readiness response is a known limitation.",
+        "evidence": [
+          {
+            "label": "Service definitions and health checks",
+            "url": "https://github.com/bharath0757/GVMC_FloodGuard.AI/blob/main/docker-compose.yml"
+          },
+          {
+            "label": "API middleware and current readiness behavior",
+            "url": "https://github.com/bharath0757/GVMC_FloodGuard.AI/blob/main/apps/api/app/main.py"
+          },
+          {
+            "label": "Backend dependencies and test tooling",
+            "url": "https://github.com/bharath0757/GVMC_FloodGuard.AI/blob/main/apps/api/pyproject.toml"
+          }
+        ]
+      },
+      "architectureEdges": [
+        {
+          "from": "web",
+          "to": "api",
+          "label": "Configured web dependency"
+        },
+        {
+          "from": "api",
+          "to": "database",
+          "label": "Waits for database health"
+        },
+        {
+          "from": "api",
+          "to": "redis",
+          "label": "Waits for Redis health"
+        }
+      ],
+      "architectureNote": "Configured service dependencies from docker-compose.yml, reviewed 21 Oct 2026. This diagram does not establish successful runtime traffic or operational warning capability."
     },
     {
       "slug": "focusmate",
@@ -302,7 +494,7 @@
       "contributions": [
         "The repository separates the web interface, Express API, and FastAPI service. Forecasting code uses linear regression with a statistical fallback."
       ],
-      "deployment": "Docker Compose and service Dockerfiles support local deployment. This is a health-operations prototype; predictive quality and clinical use have not been validated.",
+      "deployment": "The checked-in Compose file runs MongoDB, Express, and the FastAPI helper service. The Next.js frontend runs separately and has a retained Vercel web link. The Compose configuration uses development settings; a hardened cloud rollout and backend connectivity have not been verified.",
       "cloudFocus": "Service boundaries, data stores, configuration, and deployment workflows.",
       "repository": "https://github.com/bharath0757/Swatsyasetu-AI",
       "demo": "https://swatsyasetu-ai-cdkh.vercel.app/",
@@ -314,16 +506,28 @@
       "reviewedAt": "2026-10-20",
       "architecture": [
         {
-          "id": "implementation",
-          "name": "Implementation",
-          "technology": "Next.js / Express / MongoDB / FastAPI / Docker",
-          "detail": "A district health-management demo with administrator views, medicine inventory, patient and bed records, maps, and forecasting helpers."
+          "id": "client",
+          "name": "Web client",
+          "technology": "Next.js",
+          "detail": "Administrator interfaces. Runs separately from the checked-in backend Compose stack."
         },
         {
-          "id": "delivery",
-          "name": "Delivery",
-          "technology": "Full-stack prototype",
-          "detail": "Docker Compose and service Dockerfiles support local deployment. This is a health-operations prototype; predictive quality and clinical use have not been validated."
+          "id": "server",
+          "name": "Application API",
+          "technology": "Express",
+          "detail": "Configured with MongoDB storage, frontend CORS origin, and a Python service URL."
+        },
+        {
+          "id": "mongo",
+          "name": "Data store",
+          "technology": "MongoDB",
+          "detail": "Application persistence through the mongo service and its named volume."
+        },
+        {
+          "id": "forecast",
+          "name": "Forecast helpers",
+          "technology": "FastAPI",
+          "detail": "Separate Python service for forecasting and recommendations; predictive quality is unvalidated."
         }
       ],
       "stack": [
@@ -337,7 +541,51 @@
         "Cloud",
         "AI",
         "Full Stack"
-      ]
+      ],
+      "caseStudy": {
+        "problem": "District health administration involves inventory, patient records, beds, attendance, and reporting across facilities. This prototype explores a shared management interface and separate forecasting helpers for those workflows.",
+        "ownership": "The repository implementation was reviewed, but a module-by-module personal ownership record was not available. The implementation details below describe the project; they do not imply sole authorship of every component.",
+        "implementation": [
+          "The repository separates a Next.js client, an Express API with MongoDB, and a Python FastAPI service. The frontend has district and primary-health-center administrator views.",
+          "The Express service is configured to reach MongoDB and the Python service using Compose service names. MongoDB data is stored in a named volume.",
+          "The checked-in Compose file starts MongoDB, Express, and the Python service. The Next.js client is run separately; the frontend is not a service in that Compose file."
+        ],
+        "challenges": [
+          "Configuration crosses frontend, API, database, and forecasting boundaries. Frontend origin, API URLs, and service availability need checking independently.",
+          "The checked-in container environment is oriented toward development. Secrets and production hardening need separate configuration before deployment.",
+          "Forecasting and generated summaries are demonstration helpers; the source review does not validate predictive or clinical quality."
+        ],
+        "testing": "Reviewed the README and Compose configuration on 21 Oct 2026. Service separation and local startup instructions are documented. Automated test results, role enforcement in a live deployment, and forecast validation were not established by this review.",
+        "limitations": "A health-operations prototype. No clinical decision support validation, real patient deployment, production security assessment, or forecasting-accuracy claim is made. A live frontend link does not confirm the Express and Python services are connected.",
+        "evidence": [
+          {
+            "label": "Repository layout and startup instructions",
+            "url": "https://github.com/bharath0757/Swatsyasetu-AI/blob/main/README.md"
+          },
+          {
+            "label": "Actual container service scope",
+            "url": "https://github.com/bharath0757/Swatsyasetu-AI/blob/main/docker-compose.yml"
+          }
+        ]
+      },
+      "architectureEdges": [
+        {
+          "from": "client",
+          "to": "server",
+          "label": "Frontend/API boundary described in the README"
+        },
+        {
+          "from": "server",
+          "to": "mongo",
+          "label": "Configured data connection"
+        },
+        {
+          "from": "server",
+          "to": "forecast",
+          "label": "Configured Python service URL"
+        }
+      ],
+      "architectureNote": "Service boundaries from the README and Compose source reviewed 21 Oct 2026. The Next.js client runs separately. Connections describe configuration, not verified deployed integrations."
     },
     {
       "slug": "trustguard",
@@ -436,16 +684,28 @@
       "reviewedAt": "2026-10-20",
       "architecture": [
         {
-          "id": "implementation",
-          "name": "Implementation",
-          "technology": "React / TypeScript / Vite / Supabase / PostgreSQL",
-          "detail": "A learning platform with configurable quizzes, answer explanations, hints, account-based progress, and study tools."
+          "id": "browser",
+          "name": "Quiz interface",
+          "technology": "React + TypeScript + Vite",
+          "detail": "Renders quizzes, explanations, hints, and account history. Does not decide authoritative scoring."
         },
         {
-          "id": "delivery",
-          "name": "Delivery",
-          "technology": "Private source",
-          "detail": "Vercel configuration and database migrations are present. The repository is private, so source links are intentionally unavailable to visitors."
+          "id": "auth",
+          "name": "Account identity",
+          "technology": "Supabase Auth",
+          "detail": "Authenticates the learner. Live email and recovery delivery need separate environment verification."
+        },
+        {
+          "id": "rpc",
+          "name": "Rules boundary",
+          "technology": "PostgreSQL RPC",
+          "detail": "Checks identity and ownership, applies database time, scores checked answers, and serializes writes."
+        },
+        {
+          "id": "database",
+          "name": "Private persistence",
+          "technology": "PostgreSQL",
+          "detail": "Stores profiles, immutable quiz snapshots, answers, history, and hint state; direct browser table privileges are revoked according to the README."
         }
       ],
       "stack": [
@@ -458,7 +718,43 @@
       "filters": [
         "Cloud",
         "Full Stack"
-      ]
+      ],
+      "caseStudy": {
+        "problem": "A practice quiz needs consistent scoring and progress when a learner refreshes, checks an answer twice, or spends hints across sessions. Quizora separates the interface from the database rules that own those decisions.",
+        "ownership": "The private repository README and existing project review document the application and database workflow. Public source is unavailable. Individual module attribution was not established by the reviewed documentation; this case study describes the implementation without claiming sole ownership of every component.",
+        "implementation": [
+          "React, TypeScript, and Vite provide configurable quizzes, checked answers, explanations, hints, and account history. Supabase Auth supplies the account identity.",
+          "PostgreSQL functions own scoring, deadlines, progress, and hint balances. The browser does not submit a final score or correctness value.",
+          "The README documents unexposed private tables, ownership checks in RPC implementations, row locking for profile/session writes, and immutable question snapshots.",
+          "Vercel serves the web application. Optional PDF Study Kit and temporary Guest Mode have additive migration and server-configuration requirements; their availability is not implied by the public quiz link."
+        ],
+        "challenges": [
+          "Repeated completion and concurrent hint requests can duplicate rewards or spending. The documented database workflow uses idempotency, ownership checks, and locks.",
+          "Explanations reveal the answer. Checking locks the scored response before revealing the solution.",
+          "A configured question bank can have fewer entries than a requested quiz size. The README explicitly retains that content-coverage limitation."
+        ],
+        "testing": "The private README reviewed 21 Oct 2026 documents unit tests, migration-based database tests through PGlite, seed validation, browser tests with a test-only transport, and a separate live Auth/RPC check. Those test commands were not run in this portfolio review, and no passing counts are claimed. Test transport is explicitly distinguished from live authentication.",
+        "limitations": "The public demo link is retained; the source remains private. Current live authentication, email delivery, optional Study Kit/Guest Mode setup, and full account workflows were not verified here. Confirmed answers are saved online; unconfirmed selections have refresh/offline limitations. This is a practice platform, not a proctored exam system.",
+        "evidence": []
+      },
+      "architectureEdges": [
+        {
+          "from": "browser",
+          "to": "auth",
+          "label": "Sign-in and account identity"
+        },
+        {
+          "from": "browser",
+          "to": "rpc",
+          "label": "Authenticated quiz operations"
+        },
+        {
+          "from": "rpc",
+          "to": "database",
+          "label": "Validated transactional reads and writes"
+        }
+      ],
+      "architectureNote": "Logical boundaries documented in the private Quizora README reviewed 21 Oct 2026. This is not a verification of the currently deployed database or authentication configuration."
     },
     {
       "slug": "citypulse",
@@ -633,7 +929,33 @@
       ],
       "filters": [
         "Full Stack"
-      ]
+      ],
+      "caseStudy": {
+        "problem": "A booking interface must translate selected seats, ticket counts, and food options into a consistent confirmation. GB Cinemas demonstrates that request flow without claiming to reserve real cinema inventory.",
+        "ownership": "The repository implementation was reviewed, but a module-by-module personal ownership record was not available. The implementation details below describe the project; they do not imply sole authorship of every component.",
+        "implementation": [
+          "Flask renders the booking interface using in-memory movie, seat-price, food, and show-time data. HTML, CSS, and JavaScript provide the selection flow.",
+          "The /book handler accepts POST, checks known movie/show/seat options, bounds ticket counts, and compares the number of submitted seats with the ticket count.",
+          "A server-side helper calculates ticket and food costs, tax, and a fee before rendering confirmation with a generated booking identifier."
+        ],
+        "challenges": [
+          "Browser-submitted choices need server-side validation. The handler rejects invalid options and ticket counts before rendering a confirmation.",
+          "Matching seat counts is not inventory locking. The demo does not enforce real seat availability or concurrent reservations.",
+          "An in-memory catalog keeps the demonstration small but cannot preserve booking state across server instances."
+        ],
+        "testing": "Reviewed app.py and vercel.json on 21 Oct 2026. Validation branches and bill calculation are visible in source; the routes were not executed in this review. A useful next verification set is invalid form choices, mismatched seat counts, billing totals, and concurrent requests. These are proposed checks, not recorded passing tests.",
+        "limitations": "No persistent reservations, inventory transactions, payment processing, or uniqueness guarantee for generated identifiers. Session-secret configuration needs production hardening. The retained Vercel link establishes a destination, not a verified purchase workflow.",
+        "evidence": [
+          {
+            "label": "Flask routes, validation, and bill calculation",
+            "url": "https://github.com/bharath0757/Movie_ticket_booking/blob/main/app.py"
+          },
+          {
+            "label": "Hosting rewrites",
+            "url": "https://github.com/bharath0757/Movie_ticket_booking/blob/main/vercel.json"
+          }
+        ]
+      }
     },
     {
       "slug": "quiz-app",

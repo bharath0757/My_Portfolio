@@ -1,6 +1,6 @@
 # Bharath Gurram — Cloud Lab
 
-Cloud engineering portfolio with **19 projects**, Quizora in selected work, project technology stacks and live/source links, Resume/CV downloads, recruiter quick view, project filters, certificate entries, photo galleries, daylight/night themes, drifting clouds, and motion controls.
+Cloud engineering portfolio with **19 projects**, Quizora in selected work, project technology stacks and live/source links, Resume/CV downloads, recruiter quick view, project filters, certificate entries, photo galleries, daylight/night themes, a lightweight source-to-container-to-cloud illustration, and motion controls.
 
 ## Deploy anywhere
 
@@ -47,9 +47,9 @@ npm run build
 npm run check
 ```
 
-42 automated tests cover content/rendering, filters, file persistence, owner authorization, OAuth state/PKCE, encrypted sessions, CSRF, signed uploads, conflicts, atomic commits, and token revocation. The production build creates **22 static pages**. The owner editor is rendered dynamically after login; local development adds its own editor page.
+52 automated tests cover content/rendering, filters, file persistence, owner authorization, OAuth state/PKCE, encrypted sessions, CSRF, signed uploads, conflicts, atomic commits, and token revocation. The production build creates **22 static pages**. The owner editor is rendered dynamically after login; local development adds its own editor page.
 
-The checker validates local links, anchors, social-image paths, and generated JavaScript syntax. Real OAuth, deployment routing, and browser/mobile visual QA remain to be verified after production configuration.
+The checker validates local links, anchors, social-image paths, and generated JavaScript syntax. The request-handler audit also checks all 22 static routes, ARIA references, Resume/CV responses, and editor isolation. Real OAuth, hosted routing, and browser/mobile visual QA remain to be verified after production configuration. See **[VERIFICATION.md](VERIFICATION.md)** for the current evidence and limits.
 
 ## Source
 
@@ -66,5 +66,11 @@ The checker validates local links, anchors, social-image paths, and generated Ja
 | `DEPLOYMENT.md` | Production setup |
 
 The build replaces only `dist/`. Keep original files outside it. Generated output, credentials, logs, and local provider state are ignored by Git.
+
+Six engineering case studies add problem statements, attribution, implementation decisions, testing evidence, deployment notes, and limitations. Four architecture maps support pointer, touch, and arrow-key selection; their connections are also readable without JavaScript. The full project collection opens from a native disclosure and groups applications, exercises, and incomplete work. Case-study text and collection grouping are editable in the owner studio. Project uploads continue to supply real covers and gallery images; existing illustrations are labeled.
+
+The deployment lab describes CrimeLensAI’s committed container configuration and CI workflow. It does not assert an executed cloud rollout.
+
+Run `node scripts/measure-payload.mjs` after a build to measure the initial HTML/CSS/JavaScript dependency graph and gzip estimates. Draft rendering modules load only when previewing editor changes.
 
 Motion respects reduced-motion settings and the pause button. Content remains readable without animation or JavaScript. Project artwork is labeled as illustration; real photos replace it after upload. Set **Published site URL** to the final HTTPS address for absolute social-image and canonical URLs. No domain is assumed.

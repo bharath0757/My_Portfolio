@@ -1,5 +1,3 @@
-import { renderHome, renderProject } from './templates.mjs';
-import { validateContent } from './content.mjs';
 import { matchesAchievement } from './achievement-filter.mjs';
 import { matchesProject } from './project-filter.mjs';
 import { initCloudEffects } from './cloud-motion.js';
@@ -8,6 +6,7 @@ const base = document.body.dataset.base || './';
 const page = document.body.dataset.page;
 if (new URLSearchParams(location.search).get('preview') === '1') {
   try {
+    const [{ renderHome, renderProject }, { validateContent }] = await Promise.all([import('./templates.mjs'), import('./content.mjs')]);
     const draft = JSON.parse(localStorage.getItem('cloud-lab-draft'));
     if (draft && !validateContent(draft).length) {
       const project = draft.projects.find(p => p.slug === (new URLSearchParams(location.search).get('project') || page));
@@ -34,6 +33,7 @@ function filterProjects(){
   projectButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.projectFilter===projectCategory)));
   document.querySelector('#project-count').textContent=`${count} of ${projectCards.length} projects`;
   document.querySelector('#project-empty').hidden=count!==0;
+  document.querySelectorAll('[data-collection-group]').forEach(group=>{group.hidden=![...group.querySelectorAll('[data-project-category]')].some(card=>!card.hidden);});
 }
 if(projectCards.length){document.querySelector('.project-controls').hidden=false;projectSearch?.addEventListener('input',filterProjects);projectButtons.forEach(button=>button.addEventListener('click',()=>{projectCategory=button.dataset.projectFilter;filterProjects();}));}
 const achievementCards=[...document.querySelectorAll('[data-achievement-category]')];
@@ -59,9 +59,16 @@ function closeMenu(){menu?.setAttribute('aria-expanded','false');menu?.setAttrib
 document.querySelectorAll('.navigation a').forEach(a=>a.addEventListener('click',closeMenu));
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu?.getAttribute('aria-expanded')==='true'){closeMenu();menu.focus();}});
 document.querySelector('[data-copy-email]')?.addEventListener('click',async event=>{try{await navigator.clipboard.writeText(event.currentTarget.dataset.copyEmail);toast('Email copied. Say hello!');}catch{toast('Copy unavailable. Use the email link to get in touch.');}});
-const tabs=[...document.querySelectorAll('[role=tab]')];
-function selectTab(tab){tabs.forEach(item=>{const selected=item===tab;item.setAttribute('aria-selected',String(selected));item.tabIndex=selected?0:-1;document.getElementById(item.getAttribute('aria-controls')).hidden=!selected;});}
-tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>selectTab(tab));tab.addEventListener('keydown',event=>{let target;if(event.key==='ArrowRight')target=tabs[(index+1)%tabs.length];if(event.key==='ArrowLeft')target=tabs[(index-1+tabs.length)%tabs.length];if(event.key==='Home')target=tabs[0];if(event.key==='End')target=tabs.at(-1);if(target){event.preventDefault();selectTab(target);target.focus();}});});
+document.querySelectorAll('[role=tablist]').forEach(list=>{
+  const tabs=[...list.querySelectorAll('[role=tab]')];
+  function selectTab(tab){
+    tabs.forEach(item=>{const selected=item===tab;item.setAttribute('aria-selected',String(selected));item.tabIndex=selected?0:-1;document.getElementById(item.getAttribute('aria-controls')).hidden=!selected;});
+    list.querySelectorAll('[data-from]').forEach(edge=>edge.classList.toggle('active-edge',edge.dataset.from===tab.dataset.node||edge.dataset.to===tab.dataset.node));
+  }
+  if(!tabs.length)return;
+  list.hidden=false;selectTab(tabs[0]);
+  tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>selectTab(tab));tab.addEventListener('keydown',event=>{let target;if(['ArrowRight','ArrowDown'].includes(event.key))target=tabs[(index+1)%tabs.length];if(['ArrowLeft','ArrowUp'].includes(event.key))target=tabs[(index-1+tabs.length)%tabs.length];if(event.key==='Home')target=tabs[0];if(event.key==='End')target=tabs.at(-1);if(target){event.preventDefault();selectTab(target);target.focus();}});});
+});
 if ('IntersectionObserver' in window) {
   const links=[...document.querySelectorAll('.navigation a')];
   const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)links.forEach(a=>{const match=new URL(a.href).hash===`#${entry.target.id}`;if(match)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});});},{rootMargin:'-15% 0px -65% 0px'});
