@@ -6,6 +6,7 @@ Cloud engineering portfolio with **19 projects**, Quizora in selected work, proj
 
 Read **[DEPLOYMENT.md](DEPLOYMENT.md)** for detailed guides across all platforms:
 - **Local laptop / workstation**: `npm run dev` (instant disk save & rebuild)
+- **Google Firebase Hosting**: `npm run deploy:firebase` or `firebase deploy --only hosting`
 - **Vercel**: zero configuration via `vercel.json`
 - **Docker / Docker Compose**: `docker compose up -d --build` (runs on `PORT=8080`)
 - **Cloud Containers**: Google Cloud Run, AWS App Runner / ECS, Railway, Render, Fly.io via container image

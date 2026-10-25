@@ -77,6 +77,26 @@ Because the Docker container and `npm start` now run the unified Node.js server 
 
 ---
 
+### Option E: Google Firebase Hosting
+
+Cloud Lab includes native [firebase.json](firebase.json) and [.firebaserc](.firebaserc) configurations.
+
+#### One-command deploy:
+```bash
+npm run deploy:firebase
+```
+
+Or using the Firebase CLI directly:
+```bash
+npm run build
+firebase deploy --only hosting
+```
+
+* **Live URL**: `https://studio-1734394732-687f5.web.app` (or your configured Firebase project site)
+* Serves static assets, routing, custom headers, and cache control directly from Google's global CDN.
+
+---
+
 ## GitHub App Setup (Required only for Hosted/Cloud Online Studio)
 
 Open <https://github.com/settings/apps/new> while signed in as **bharath0757**.
