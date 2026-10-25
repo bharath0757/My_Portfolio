@@ -92,7 +92,7 @@ npm run build
 firebase deploy --only hosting
 ```
 
-* **Live URL**: `https://studio-1734394732-687f5.web.app` (or your configured Firebase project site)
+* **Live URL**: `https://bharathgurram-portfolio.web.app` (Alternative: `https://bharathgurram-portfolio.firebaseapp.com`)
 * Serves static assets, routing, custom headers, and cache control directly from Google's global CDN.
 
 ---
