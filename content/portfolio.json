@@ -206,6 +206,230 @@
       "architectureNote": "Local application topology based on the README and Compose source reviewed 21 Oct 2026. Lines describe application responsibilities; migration and health-check startup dependencies are documented in the deployment lab. This is not a verified cloud network."
     },
     {
+      "slug": "eventura-ai",
+      "name": "Eventura AI",
+      "category": "Web applications",
+      "summary": "GenAI-assisted event planning platform with adaptive budgets and actionable milestones.",
+      "description": "Eventura AI is a modern event-planning web application designed to simplify organizing weddings, birthdays, and community gatherings. Built with Next.js 16 (App Router), React 19, TypeScript, and Tailwind CSS, the platform delivers an intuitive multi-step planning experience that converts celebration goals into structured, actionable starter plans.\n\nThe application features a deterministic budget allocation engine with contingency reserve tracking, interactive category-tailored task checklists, vendor status management, and local browser persistence. Supported by Google Gemini API integration for adaptive recommendations and personalized themes, Eventura AI emphasizes aesthetic clarity, responsive design, and immediate exportable planning itineraries without requiring user account lock-in.",
+      "status": "Deployed on Vercel",
+      "year": "2026",
+      "tags": [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS",
+        "Gemini API"
+      ],
+      "tools": [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS",
+        "Google Gemini API",
+        "Zod",
+        "Lucide React",
+        "Vercel"
+      ],
+      "contributions": [
+        "Designed and engineered the end-to-end event planning application, including the responsive UI design system, interactive multi-step planning wizard, and comprehensive brand identity.",
+        "Implemented the deterministic budget calculation engine with strict integer arithmetic and automated contingency reserve allocation.",
+        "Engineered zero-friction browser-local state persistence and checklist management with instant text itinerary export."
+      ],
+      "deployment": "Deployed to production via Vercel with automated Git integration, TurboPack-optimized static builds, and edge caching. The live application is accessible at eventura-ai.vercel.app.",
+      "cloudFocus": "Modern frontend architecture, App Router performance, zero-friction client state persistence, and responsive UI design systems.",
+      "repository": "https://github.com/bharath0757/Eventura-AI",
+      "demo": "https://eventura-ai.vercel.app/",
+      "image": "assets/projects/eventura-ai/cover.png",
+      "imageAlt": "Eventura AI — Official Brand Identity & Planning Platform",
+      "featured": true,
+      "visibility": "public",
+      "repoName": "Eventura-AI",
+      "reviewedAt": "2026-10-26",
+      "architecture": [
+        {
+          "id": "web",
+          "name": "Web Interface",
+          "technology": "Next.js 16 & React 19",
+          "detail": "Server-rendered layouts, responsive design tokens, interactive category selection, and zero-friction planning dialogs."
+        },
+        {
+          "id": "wizard",
+          "name": "Planning State Machine",
+          "technology": "React Context & Hooks",
+          "detail": "Multi-step brief collection, live form validation, dynamic question sequencing, and session-based state management."
+        },
+        {
+          "id": "engine",
+          "name": "Budget & Timeline Engine",
+          "technology": "TypeScript Rules",
+          "detail": "Algorithmic integer-rupee budget breakdown, 10% contingency reserve protection, and date-driven milestone generation."
+        },
+        {
+          "id": "gemini",
+          "name": "AI Recommendation Service",
+          "technology": "Google Gemini API SDK",
+          "detail": "Contextual event theme generation, personalized vendor checklists, and adaptive creative styling ideas."
+        },
+        {
+          "id": "storage",
+          "name": "Client Storage & Export",
+          "technology": "Browser Storage & Text Blob",
+          "detail": "Safe local persistence with envelope validation, task status tracking, and offline itinerary export."
+        }
+      ],
+      "architectureEdges": [
+        {
+          "from": "web",
+          "to": "wizard",
+          "label": "User brief input"
+        },
+        {
+          "from": "wizard",
+          "to": "engine",
+          "label": "Calculate allocations"
+        },
+        {
+          "from": "wizard",
+          "to": "gemini",
+          "label": "Request recommendations"
+        },
+        {
+          "from": "engine",
+          "to": "storage",
+          "label": "Persist generated plan"
+        },
+        {
+          "from": "wizard",
+          "to": "storage",
+          "label": "Track checklist progress"
+        }
+      ],
+      "architectureNote": "Frontend application topology based on the Next.js 16 App Router architecture and client-side planning state machine. Demonstrates local-first persistence with optional Gemini API enhancements.",
+      "stack": [
+        "Framework: Next.js 16 (App Router), React 19",
+        "Language: TypeScript 5 (Strict Mode)",
+        "Styling: Tailwind CSS 4, Custom CSS Design Tokens",
+        "AI Integration: Google Gemini API SDK",
+        "Icons & UI: Lucide React, Custom SVG & Brand System",
+        "Delivery: Vercel (Production TurboPack Build, Edge Caching)"
+      ],
+      "filters": [
+        "AI",
+        "Full Stack",
+        "Frontend"
+      ]
+    },
+    {
+      "slug": "trialbridge",
+      "name": "TrialBridge",
+      "category": "Cloud & backend",
+      "summary": "AI-powered clinical trial intelligence, 3D anatomical simulation, and patient eligibility matching platform.",
+      "description": "TrialBridge is an AI-driven clinical trial intelligence and research acceleration platform built for HackSprint 2026. Designed to address the clinical trial recruitment and protocol compliance bottleneck, it automates participant screening, protocol eligibility evaluation, e-consent workflows, and regulatory audit logging.\n\nAt its core, TrialBridge leverages Google Gemini through the Google GenAI SDK with robust clinical safeguards—incorporating prompt injection sanitization and grounded clinical criteria checks without hallucinating unverified patient lab data. It features an interactive Simulation Lab with real-time 3D anatomical organ models (kidney, nervous, skeletal, and visceral systems) built with Three.js, alongside an ADMET (Absorption, Distribution, Metabolism, Excretion, and Toxicity) profiling engine that computes pharmacokinetic curves and safety signals.\n\nThe backend is engineered with FastAPI and Python 3.11 backed by MongoDB for complex protocol storage and immutable audit records, with real-time WebSocket communication and Render cloud deployment configuration.",
+      "status": "Full-stack AI prototype",
+      "year": "2026",
+      "tags": [
+        "FastAPI",
+        "Google Gemini",
+        "React",
+        "Three.js",
+        "MongoDB",
+        "Python"
+      ],
+      "tools": [
+        "Python 3.11",
+        "FastAPI",
+        "Google Gemini API",
+        "React 18",
+        "TypeScript",
+        "Three.js",
+        "MongoDB",
+        "Tailwind CSS",
+        "WebSockets",
+        "Render"
+      ],
+      "contributions": [
+        "Collaborated on the full-stack architecture for HackSprint 2026, developing FastAPI asynchronous endpoints, MongoDB clinical trial protocol schemas, Google Gemini AI clinical screening and safeguard integration, and responsive React/Three.js interfaces."
+      ],
+      "deployment": "Cloud-ready service architecture configured with Render deployment specifications (render.yaml), Uvicorn ASGI server processes, MongoDB cloud database clustering, and Vite frontend builds.",
+      "cloudFocus": "Asynchronous microservices, clinical GenAI prompt safeguards, real-time WebSocket streams, and cloud container deployment workflows.",
+      "repository": "https://github.com/yusufabdul0709-rgb/HackSprint-2026",
+      "demo": "",
+      "image": "",
+      "imageAlt": "",
+      "featured": true,
+      "visibility": "public",
+      "repoName": "HackSprint-2026",
+      "reviewedAt": "2026-10-26",
+      "architecture": [
+        {
+          "id": "web",
+          "name": "Clinical Workspace",
+          "technology": "React 18 + TypeScript + Three.js",
+          "detail": "Researcher portal featuring 3D anatomical organ inspection, participant screening dashboards, ADMET pharmacokinetic simulation, and real-time trial alerts."
+        },
+        {
+          "id": "gateway",
+          "name": "FastAPI Backend Core",
+          "technology": "FastAPI + Python 3.11 + Uvicorn",
+          "detail": "Asynchronous RESTful API handling study lifecycles, participant cohorts, e-consent documents, RBAC authentication, and WebSocket streams."
+        },
+        {
+          "id": "gemini-ai",
+          "name": "Clinical AI Engine",
+          "technology": "Google GenAI SDK (Gemini)",
+          "detail": "AI protocol analysis and eligibility extraction with strict clinical safeguards, prompt injection defense, and grounded confidence scoring."
+        },
+        {
+          "id": "admet",
+          "name": "ADMET Simulation Engine",
+          "technology": "Python Pharmacokinetics",
+          "detail": "Computes absorption, distribution, metabolism, excretion, and organ toxicity metrics against reference pharmacological compound profiles."
+        },
+        {
+          "id": "mongo",
+          "name": "Clinical Document Store",
+          "technology": "MongoDB + PyMongo/Motor",
+          "detail": "Stores multi-site clinical trial protocols, unstructured participant records, visit schedules, and immutable security audit logs."
+        }
+      ],
+      "architectureEdges": [
+        {
+          "from": "web",
+          "to": "gateway",
+          "label": "REST & WebSocket events"
+        },
+        {
+          "from": "gateway",
+          "to": "gemini-ai",
+          "label": "Eligibility reasoning"
+        },
+        {
+          "from": "gateway",
+          "to": "admet",
+          "label": "Pharmacological profiles"
+        },
+        {
+          "from": "gateway",
+          "to": "mongo",
+          "label": "Protocol & audit records"
+        }
+      ],
+      "architectureNote": "TrialBridge service topology developed for HackSprint 2026. Coordinates asynchronous FastAPI endpoints with Google Gemini reasoning, biochemical ADMET simulations, and Three.js 3D visualization.",
+      "stack": [
+        "Frontend: React 18, TypeScript, Vite, Tailwind CSS, Radix UI, TanStack Query, Framer Motion",
+        "3D Graphics: Three.js, React Three Fiber, React Three Drei",
+        "Backend API: Python 3.11, FastAPI, Pydantic v2, Uvicorn, WebSockets",
+        "AI & Safeguards: Google GenAI SDK (Gemini), prompt sanitization, clinical guardrails",
+        "Data & Security: MongoDB, JWT authentication, RBAC, tamper-evident audit logging",
+        "Cloud & Delivery: Render configuration (render.yaml), Docker/Cloud ready"
+      ],
+      "filters": [
+        "Cloud",
+        "AI",
+        "Full Stack"
+      ]
+    },
+    {
       "slug": "forge-iq",
       "name": "ForgeIQ",
       "category": "Cloud & backend",
@@ -1463,7 +1687,7 @@
         "Neo4j",
         "ChromaDB"
       ],
-      "evidence": "React interfaces, Python APIs, and database-backed projects including CrimeLensAI and Quizora."
+      "evidence": "React and Next.js interfaces, Python APIs, and interactive web applications including TrialBridge, Eventura AI, CrimeLensAI, and Quizora."
     },
     {
       "name": "AI integration",
@@ -1477,7 +1701,7 @@
         "LangChain",
         "Prompt engineering"
       ],
-      "evidence": "NLP entity extraction in CrimeLensAI, document processing in ForgeIQ, and API integration in CityPulse."
+      "evidence": "Clinical AI safeguards in TrialBridge, NLP entity extraction in CrimeLensAI, Gemini-powered planning in Eventura AI, document processing in ForgeIQ, and API integration in CityPulse."
     }
   ],
   "journey": [

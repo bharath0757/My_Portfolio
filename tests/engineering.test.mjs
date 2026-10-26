@@ -9,7 +9,7 @@ const source=JSON.parse(await fs.readFile(new URL('../content/portfolio.json',im
 
 test('collection keeps all projects reachable behind a native disclosure with honest group status',()=>{
   const html=renderHome(source);
-  assert.match(html,/<details class="collection-details" id="collection"><summary>Explore all 19 projects/);
+  assert.match(html,new RegExp(`<details class="collection-details" id="collection"><summary>Explore all ${source.projects.length} projects`));
   for(const group of ['application','exercise','experiment'])assert.ok(html.includes(`data-collection-group="${group}"`));
   for(const project of source.projects)assert.ok(html.includes(`projects/${project.slug}/`));
   assert.equal(projectGroup(source.projects.find(p=>p.slug==='currency-exchanger')),'experiment');

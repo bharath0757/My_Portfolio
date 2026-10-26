@@ -1,6 +1,6 @@
 # Bharath Gurram — Cloud Lab
 
-Cloud engineering portfolio with **19 projects**, Quizora in selected work, project technology stacks and live/source links, Resume/CV downloads, recruiter quick view, project filters, certificate entries, photo galleries, daylight/night themes, a lightweight source-to-container-to-cloud illustration, and motion controls.
+Cloud engineering portfolio with **20 projects**, Eventura AI and Quizora in selected work, project technology stacks and live/source links, Resume/CV downloads, recruiter quick view, project filters, certificate entries, photo galleries, daylight/night themes, a lightweight source-to-container-to-cloud illustration, and motion controls.
 
 ## Deploy anywhere
 
@@ -48,9 +48,9 @@ npm run build
 npm run check
 ```
 
-52 automated tests cover content/rendering, filters, file persistence, owner authorization, OAuth state/PKCE, encrypted sessions, CSRF, signed uploads, conflicts, atomic commits, and token revocation. The production build creates **22 static pages**. The owner editor is rendered dynamically after login; local development adds its own editor page.
+52 automated tests cover content/rendering, filters, file persistence, owner authorization, OAuth state/PKCE, encrypted sessions, CSRF, signed uploads, conflicts, atomic commits, and token revocation. The production build creates **23 static pages**. The owner editor is rendered dynamically after login; local development adds its own editor page.
 
-The checker validates local links, anchors, social-image paths, and generated JavaScript syntax. The request-handler audit also checks all 22 static routes, ARIA references, Resume/CV responses, and editor isolation. Real OAuth, hosted routing, and browser/mobile visual QA remain to be verified after production configuration. See **[VERIFICATION.md](VERIFICATION.md)** for the current evidence and limits.
+The checker validates local links, anchors, social-image paths, and generated JavaScript syntax. The request-handler audit also checks all 23 static routes, ARIA references, Resume/CV responses, and editor isolation. Real OAuth, hosted routing, and browser/mobile visual QA remain to be verified after production configuration. See **[VERIFICATION.md](VERIFICATION.md)** for the current evidence and limits.
 
 ## Source
 
