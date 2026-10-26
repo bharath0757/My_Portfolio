@@ -325,7 +325,7 @@
       "category": "Cloud & backend",
       "summary": "AI-powered clinical trial intelligence, 3D anatomical simulation, and patient eligibility matching platform.",
       "description": "TrialBridge is an AI-driven clinical trial intelligence and research acceleration platform built for HackSprint 2026. Designed to address the clinical trial recruitment and protocol compliance bottleneck, it automates participant screening, protocol eligibility evaluation, e-consent workflows, and regulatory audit logging.\n\nAt its core, TrialBridge leverages Google Gemini through the Google GenAI SDK with robust clinical safeguards—incorporating prompt injection sanitization and grounded clinical criteria checks without hallucinating unverified patient lab data. It features an interactive Simulation Lab with real-time 3D anatomical organ models (kidney, nervous, skeletal, and visceral systems) built with Three.js, alongside an ADMET (Absorption, Distribution, Metabolism, Excretion, and Toxicity) profiling engine that computes pharmacokinetic curves and safety signals.\n\nThe backend is engineered with FastAPI and Python 3.11 backed by MongoDB for complex protocol storage and immutable audit records, with real-time WebSocket communication and Render cloud deployment configuration.",
-      "status": "Full-stack AI prototype",
+      "status": "HackSprint 2026 National Hackathon Prototype",
       "year": "2026",
       "tags": [
         "FastAPI",
@@ -348,6 +348,7 @@
         "Render"
       ],
       "contributions": [
+        "Awarded Certificate of Participation at HackSprint (24-Hour National Level Hackathon) at Utkarsh 2026, Swarnandhra College of Engineering & Technology.",
         "Collaborated on the full-stack architecture for HackSprint 2026, developing FastAPI asynchronous endpoints, MongoDB clinical trial protocol schemas, Google Gemini AI clinical screening and safeguard integration, and responsive React/Three.js interfaces."
       ],
       "deployment": "Cloud-ready service architecture configured with Render deployment specifications (render.yaml), Uvicorn ASGI server processes, MongoDB cloud database clustering, and Vite frontend builds.",
@@ -356,6 +357,13 @@
       "demo": "",
       "image": "",
       "imageAlt": "",
+      "images": [
+        {
+          "src": "assets/certificates/certificate-8d9e2a14-7f30-4e2a-b62e-9d2f3491c107.jpg",
+          "alt": "HackSprint 2026 Certificate of Participation — Swarnandhra College of Engineering & Technology",
+          "caption": "Certificate of Participation awarded to Gurram Bharath for developing TrialBridge at HackSprint (24-Hour National Level Hackathon), Utkarsh 2026."
+        }
+      ],
       "featured": true,
       "visibility": "public",
       "repoName": "HackSprint-2026",
@@ -1842,6 +1850,18 @@
       "certificate": "assets/certificates/certificate-3e738f5d-e4cc-45b2-b0f6-20a4d62ea136.jpg",
       "thumbnail": "assets/certificates/certificate-3e738f5d-e4cc-45b2-b0f6-20a4d62ea136.jpg",
       "certificateFile": "GDG_Cloud_Kochi_Code_Vipassana_Season_13_Postgres_AI.jpg"
+    },
+    {
+      "name": "HackSprint (24-Hour National Level Hackathon) — Utkarsh 2026",
+      "organizer": "Swarnandhra College of Engineering & Technology",
+      "category": "Hackathon",
+      "result": "Certificate of Participation — Built TrialBridge",
+      "description": "Participated in the intensive 24-hour national-level HackSprint at Utkarsh 2026, organized by the Department of IT & CSE (Data Science) at Swarnandhra College of Engineering & Technology. Designed and engineered TrialBridge, an AI-driven clinical trial acceleration platform featuring Google Gemini clinical safeguards, FastAPI, MongoDB, and Three.js 3D anatomical modeling.",
+      "date": "2026-09-11",
+      "link": "https://github.com/yusufabdul0709-rgb/HackSprint-2026",
+      "certificate": "assets/certificates/certificate-8d9e2a14-7f30-4e2a-b62e-9d2f3491c107.jpg",
+      "thumbnail": "assets/certificates/certificate-8d9e2a14-7f30-4e2a-b62e-9d2f3491c107.jpg",
+      "certificateFile": "HackSprint_2026_Utkarsh_Certificate_Gurram_Bharath.jpg"
     },
     {
       "name": "Bharatiya Antariksh Hackathon 2026",
