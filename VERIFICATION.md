@@ -1,5 +1,18 @@
 # Cloud Lab enhancement verification
 
+## Cloud Lab entrance update — 29 October 2026
+
+- Added a standalone SVG/CSS landing page at `/` and moved the original portfolio render to `/portfolio/`. All 21 projects, original content data, résumé/CV files, certificates, and project URLs are preserved.
+- Updated portfolio section links, project return links, canonical metadata, and editor draft previews. Known old root section bookmarks and draft-preview URLs forward to the portfolio through the landing script.
+- Added keyboard/tap/hover network details, a persistent motion preference, device reduced-motion support, hidden-page animation pause, and a 500 ms entry transition with timer-based navigation. Native skip/entry links still work without JavaScript.
+- `npm run verify` passed: 62 tests, a 25-page production build, and checks of 658 local links/assets, all static routes through the request handler, ARIA targets, document downloads, and production editor isolation.
+- `git diff --check` passed. No runtime dependencies were added. There is no configured lint or TypeScript command in this JavaScript project.
+- `node scripts/measure-payload.mjs` measured 30,329 bytes of initial landing HTML/CSS/JavaScript across three resources; estimated gzip total is 8,744 bytes. This excludes favicon and downloads and is not a measured browser transfer or Lighthouse score.
+- Responsive CSS covers desktop, tablet, narrow mobile, and short landscape viewports. Browser visual/console/touch inspection remains unverified: the in-app browser could not reach loopback, shell HTTP access returned `EACCES`, and native Chrome automation was blocked by its user-input guard. Automated interaction tests execute the actual script against DOM fixtures, not a browser engine.
+- Deployment was intentionally left to the owner. Hosting configuration is unchanged. Run `npm run verify` before publishing; `npm run dev` rebuilds the output with the local editor for preview.
+
+The older audit below is retained as historical evidence for the original portfolio; its page/project counts and publication status do not describe this update.
+
 Reviewed **21 October 2026**. Changes are local in `D:\Portfolio\cloud-lab`; this task did not publish or push a deployment.
 
 ## Implemented

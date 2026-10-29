@@ -8,7 +8,7 @@ const json=(res,status,data)=>{res.writeHead(status,{'Content-Type':'application
 const redirect=(res,url)=>{res.writeHead(302,{Location:url});res.end();};
 function landing(res,status,message,login=false){
   res.writeHead(status,{'Content-Type':'text/html; charset=utf-8'});
-  res.end(documentPage('Owner studio | Cloud Lab','Private portfolio editor.',`<main id="main" class="container guide"><span class="eyebrow">OWNER STUDIO</span><h1>Your cloud lab,<br>up to date.</h1><p>${message}</p>${login?'<a class="button button-primary" style="margin-top:24px" href="/auth/login">Continue with GitHub</a>':''}<p style="margin-top:24px"><a href="/">Back to portfolio</a></p></main>`,'/',{editor:true,page:'editor'}).replace('<script type="module" src="/assets/editor.js"></script>',''));
+  res.end(documentPage('Owner studio | Cloud Lab','Private portfolio editor.',`<main id="main" class="container guide"><span class="eyebrow">OWNER STUDIO</span><h1>Your cloud lab,<br>up to date.</h1><p>${message}</p>${login?'<a class="button button-primary" style="margin-top:24px" href="/auth/login">Continue with GitHub</a>':''}<p style="margin-top:24px"><a href="/portfolio/">Back to portfolio</a></p></main>`,'/',{editor:true,page:'editor'}).replace('<script type="module" src="/assets/editor.js"></script>',''));
 }
 async function bodyBytes(req,limit){
   // Vercel may provide a parsed Buffer; the stream path is used with bodyParser:false.

@@ -15,7 +15,7 @@ if (new URLSearchParams(location.search).get('preview') === '1') {
         const url = new URL(a.getAttribute('href'), location.href);
         if (url.origin === location.origin && (url.pathname.endsWith('/') || url.pathname.endsWith('/index.html')) && !url.pathname.endsWith('/editor/')) {
           const projectMatch=url.pathname.match(/\/projects\/([a-z0-9-]+)\//);
-          if(projectMatch&&draft.projects.some(p=>p.slug===projectMatch[1])){const previewUrl=new URL(base,location.href);previewUrl.searchParams.set('preview','1');previewUrl.searchParams.set('project',projectMatch[1]);a.href=previewUrl.href;}
+          if(projectMatch&&draft.projects.some(p=>p.slug===projectMatch[1])){const previewUrl=new URL(base+'portfolio/',location.href);previewUrl.searchParams.set('preview','1');previewUrl.searchParams.set('project',projectMatch[1]);a.href=previewUrl.href;}
           else{url.searchParams.set('preview','1');a.href=url.href;}
         }
       });
