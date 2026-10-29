@@ -44,7 +44,7 @@ function renderNetwork() {
 }
 
 export function renderLanding(data) {
-  const resume = safeUrl(data.profile.resume, { asset: true });
+  const cv = safeUrl(data.profile.cv, { asset: true });
   return `<div class="landing-atmosphere" aria-hidden="true"><span></span><span></span><span></span></div>
     <header class="landing-header">
       <a class="landing-identity" href="portfolio/" aria-label="${e(data.profile.name)} — open portfolio"><span class="landing-mark" aria-hidden="true">BG<span>.</span></span><span class="landing-identity-text">${e(data.profile.name)}<span class="landing-brand-divider"> / </span><span>CLOUD LAB</span></span></a>
@@ -55,7 +55,7 @@ export function renderLanding(data) {
         <p class="landing-eyebrow"><span aria-hidden="true"></span>COMPUTER SCIENCE · CLOUD · AI</p>
         <h1><span>Ideas on earth.</span><span>Built for<br class="landing-headline-break"> <em>the cloud.</em></span></h1>
         <p class="landing-intro">Building applications, exploring AI, and turning ideas into cloud-ready systems.</p>
-        <div class="landing-actions"><a class="landing-enter" href="portfolio/" data-enter-lab><span>ENTER CLOUD LAB</span>${arrow}</a>${resume?`<a class="landing-resume" href="${e(resume)}" target="_blank" rel="noopener">VIEW RÉSUMÉ ${arrow}<span class="landing-sr-only"> (opens in a new tab)</span></a>`:''}</div>
+        <div class="landing-actions"><a class="landing-enter" href="portfolio/" data-enter-lab><span>ENTER CLOUD LAB</span>${arrow}</a>${cv?`<a class="landing-resume" href="${e(cv)}" target="_blank" rel="noopener">VIEW CV ${arrow}<span class="landing-sr-only"> (opens in a new tab)</span></a>`:''}</div>
         <p class="landing-byline">${e(data.profile.name)}<span aria-hidden="true"> / </span><span>Cloud Engineering, Application Development &amp; AI</span></p>
       </div>
       ${renderNetwork()}

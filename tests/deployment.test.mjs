@@ -25,7 +25,9 @@ test('production rebuild removes the local studio and gives Firebase visitors an
   assert.ok(portfolio.includes(renderHome(data,'../')),'Existing portfolio renders from the original data/template');
   assert.match(portfolio,/href="\.\.\/portfolio\/#work"/);
   assert.match(portfolio,/href="\.\.\/portfolio\/#contact"/);
-  assert.ok(landing.includes(data.profile.resume));
+  assert.ok(landing.includes(data.profile.cv));
+  assert.match(landing,/VIEW CV/);
+  assert.ok(!landing.includes(data.profile.resume));
   assert.match(landing,/href="portfolio\/"/);
   assert.doesNotMatch(landing,/src="[^\"]*assets\/(?:app|editor|theme)\.js"/);
   for(const project of data.projects){

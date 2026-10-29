@@ -351,10 +351,10 @@
         "Awarded Certificate of Participation at HackSprint (24-Hour National Level Hackathon) at Utkarsh 2026, Swarnandhra College of Engineering & Technology.",
         "Collaborated on the full-stack architecture for HackSprint 2026, developing FastAPI asynchronous endpoints, MongoDB clinical trial protocol schemas, Google Gemini AI clinical screening and safeguard integration, and responsive React/Three.js interfaces."
       ],
-      "deployment": "Cloud-ready service architecture configured with Render deployment specifications (render.yaml), Uvicorn ASGI server processes, MongoDB cloud database clustering, and Vite frontend builds.",
+      "deployment": "Frontend hosted on Firebase Hosting with a FastAPI service configured on Render and MongoDB Atlas persistence. Clinical simulation and some dashboard views are illustrative; this is a research prototype, not a clinically validated system.",
       "cloudFocus": "Asynchronous microservices, clinical GenAI prompt safeguards, real-time WebSocket streams, and cloud container deployment workflows.",
-      "repository": "https://github.com/yusufabdul0709-rgb/HackSprint-2026",
-      "demo": "",
+      "repository": "https://github.com/bharath0757/TrialBridge",
+      "demo": "https://trialbridge-in-5443.web.app/",
       "image": "",
       "imageAlt": "",
       "images": [
@@ -366,8 +366,8 @@
       ],
       "featured": true,
       "visibility": "public",
-      "repoName": "HackSprint-2026",
-      "reviewedAt": "2026-10-26",
+      "repoName": "TrialBridge",
+      "reviewedAt": "2026-10-29",
       "architecture": [
         {
           "id": "web",
