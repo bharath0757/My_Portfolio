@@ -1732,6 +1732,15 @@
   ],
   "training": [
     {
+      "title": "Operating System Fundamentals",
+      "provider": "NPTEL · IIT Kharagpur (SWAYAM)",
+      "type": "NPTEL Online Certification",
+      "date": "2026-10-31",
+      "credentialId": "NPTEL26CS156S673302777",
+      "certificate": "assets/certificates/certificate-7a3e819b-4f20-4dc6-b519-c90f23a85117.pdf",
+      "certificateFile": "NPTEL_Operating_System_Fundamentals_IIT_Kharagpur.pdf"
+    },
+    {
       "title": "Cloud Computing Internship",
       "provider": "Corizo (IIT Bombay's Mood Indigo)",
       "type": "Internship certificate",
@@ -1863,6 +1872,18 @@
       "certificate": "assets/certificates/certificate-8d9e2a14-7f30-4e2a-b62e-9d2f3491c107.jpg",
       "thumbnail": "assets/certificates/certificate-8d9e2a14-7f30-4e2a-b62e-9d2f3491c107.jpg",
       "certificateFile": "HackSprint_2026_Utkarsh_Certificate_Gurram_Bharath.jpg"
+    },
+    {
+      "name": "NPTEL: Operating System Fundamentals",
+      "organizer": "IIT Kharagpur · NPTEL (SWAYAM, MoE Govt. of India)",
+      "category": "Course certificate",
+      "result": "Certified · 55% Score",
+      "description": "Completed the 12-week Operating System Fundamentals certification conducted by IIT Kharagpur and funded by the Ministry of Education, Govt. of India. Scored 24.38/25 in online assignments and 30/75 in the proctored exam among 6,626 registered candidates (Roll No: NPTEL26CS156S673302777, 4 credits recommended).",
+      "date": "2026-10-31",
+      "link": "https://nptel.ac.in/",
+      "certificate": "assets/certificates/certificate-7a3e819b-4f20-4dc6-b519-c90f23a85117.pdf",
+      "thumbnail": "assets/certificates/certificate-7a3e819b-4f20-4dc6-b519-c90f23a85117.jpg",
+      "certificateFile": "NPTEL_Operating_System_Fundamentals_IIT_Kharagpur.pdf"
     },
     {
       "name": "Bharatiya Antariksh Hackathon 2026",
