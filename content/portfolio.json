@@ -209,9 +209,9 @@
       "slug": "eventura-ai",
       "name": "Eventura AI",
       "category": "Web applications",
-      "summary": "GenAI-assisted event planning platform with adaptive budgets and actionable milestones.",
-      "description": "Eventura AI is a modern event-planning web application designed to simplify organizing weddings, birthdays, and community gatherings. Built with Next.js 16 (App Router), React 19, TypeScript, and Tailwind CSS, the platform delivers an intuitive multi-step planning experience that converts celebration goals into structured, actionable starter plans.\n\nThe application features a deterministic budget allocation engine with contingency reserve tracking, interactive category-tailored task checklists, vendor status management, and local browser persistence. Supported by Google Gemini API integration for adaptive recommendations and personalized themes, Eventura AI emphasizes aesthetic clarity, responsive design, and immediate exportable planning itineraries without requiring user account lock-in.",
-      "status": "Deployed on Vercel",
+      "summary": "GenAI-assisted event planning platform with adaptive budgets and actionable milestones. Secured Global Rank 352 in Virtual Prompt Wars with a 96.72 AI evaluation score.",
+      "description": "Eventura AI is a modern event-planning web application designed to simplify organizing weddings, birthdays, and community gatherings. Built with Next.js 16 (App Router), React 19, TypeScript, and Tailwind CSS, the platform delivers an intuitive multi-step planning experience that converts celebration goals into structured, actionable starter plans.\n\nThe application features a deterministic budget allocation engine with contingency reserve tracking, interactive category-tailored task checklists, vendor status management, and local browser persistence. Supported by Google Gemini API integration for adaptive recommendations and personalized themes, Eventura AI emphasizes aesthetic clarity, responsive design, and immediate exportable planning itineraries without requiring user account lock-in.\n\nIn Virtual Prompt Wars, Eventura AI secured Global Rank 352 with an overall AI evaluation score of 96.72, evaluated across six core engineering benchmarks: Problem Statement Alignment, Code Quality, Security, Efficiency, Testing, and Accessibility.",
+      "status": "Global Rank 352 · Virtual Prompt Wars",
       "year": "2026",
       "tags": [
         "Next.js 16",
@@ -231,6 +231,7 @@
         "Vercel"
       ],
       "contributions": [
+        "Competed with Eventura AI in Virtual Prompt Wars, securing Global Rank 352 with an overall 96.72 AI evaluation score benchmarked across Problem Statement Alignment, Code Quality, Security, Efficiency, Testing, and Accessibility.",
         "Designed and engineered the end-to-end event planning application, including the responsive UI design system, interactive multi-step planning wizard, and comprehensive brand identity.",
         "Implemented the deterministic budget calculation engine with strict integer arithmetic and automated contingency reserve allocation.",
         "Engineered zero-friction browser-local state persistence and checklist management with instant text itinerary export."
@@ -1924,6 +1925,18 @@
       "certificateFile": "Hackathon elevate .jpeg"
     },
     {
+      "name": "AI Quiz Off 2026",
+      "organizer": "Devengers · supported by Unstop, MLH, .xyz & Lovable",
+      "category": "Quiz",
+      "result": "Top Rank · Rank 26",
+      "description": "Awarded Certificate of Achievement for securing Top Rank (Global Rank 26) in AI Quiz Off 2026 among 3,410 ranked participants and 16,500+ global registrations across 34+ countries, organized by Devengers.",
+      "date": "",
+      "link": "",
+      "certificate": "assets/certificates/certificate-e2d93b45-1c88-4f27-a160-593b48f98a12.jpg",
+      "thumbnail": "assets/certificates/certificate-e2d93b45-1c88-4f27-a160-593b48f98a12.jpg",
+      "certificateFile": "AI_Quiz_Off_2026_Rank_26_Certificate_Bharath.jpg"
+    },
+    {
       "name": "QuizOff 2026: India’s Biggest AI Quiz",
       "organizer": "CampusCrew · hosted on Unstop",
       "category": "Quiz",
@@ -1960,6 +1973,18 @@
       "certificateFile": "Microsoft AI.pdf"
     },
     {
+      "name": "Virtual Prompt Wars (Eventura AI)",
+      "organizer": "Virtual Prompt Wars",
+      "category": "Prompt Wars",
+      "result": "Global Rank 352 · Score 96.72",
+      "description": "Competed globally with Eventura AI in Virtual Prompt Wars, securing Global Rank 352 with an overall AI evaluation score of 96.72 evaluated across six core engineering benchmarks: Problem Statement Alignment, Code Quality, Security, Efficiency, Testing, and Accessibility.",
+      "date": "",
+      "link": "https://github.com/bharath0757/Eventura-AI",
+      "certificate": "",
+      "thumbnail": "",
+      "certificateFile": ""
+    },
+    {
       "name": "Top Prompt Creator-Pitch Night Edition",
       "organizer": "Google",
       "category": "Prompt Wars",
@@ -1982,6 +2007,18 @@
       "thumbnail": "",
       "certificateFile": "Challengers Lyria 3rd .pdf",
       "link": ""
+    },
+    {
+      "name": "LeetCode 50 Days Badge 2026",
+      "organizer": "LeetCode",
+      "category": "Problem Solving",
+      "result": "50+ Days Streak Badge",
+      "description": "Awarded the 50 Days Badge 2026 on LeetCode (@gbharath_757) for continuous daily problem-solving across 50+ days in 2026, demonstrating algorithmic problem-solving rigor and data structures proficiency.",
+      "date": "",
+      "link": "https://leetcode.com/u/gbharath_757/",
+      "certificate": "assets/certificates/certificate-f5a18392-74d3-4610-8b1e-6274e19d38c4.jpg",
+      "thumbnail": "assets/certificates/certificate-f5a18392-74d3-4610-8b1e-6274e19d38c4.jpg",
+      "certificateFile": "LeetCode_50_Days_Badge_2026_gbharath_757.jpg"
     }
   ],
   "competitionIntro": "Ideas submitted. Teams led. New things learned. Explore the challenges and learning experiences shaping my journey into cloud engineering.",
