@@ -2,6 +2,7 @@ import { renderHome, renderProject } from './templates.mjs';
 import { validateContent } from './content.mjs';
 import { matchesAchievement } from './achievement-filter.mjs';
 import { matchesProject } from './project-filter.mjs';
+import { initGrantha } from './grantha.js';
 import { initCloudEffects } from './cloud-motion.js';
 
 const base = document.body.dataset.base || './';
@@ -50,8 +51,8 @@ function filterAchievements(){
 if(achievementCards.length){document.querySelector('.achievement-controls').hidden=false;achievementSearch?.addEventListener('input',filterAchievements);achievementButtons.forEach(button=>button.addEventListener('click',()=>{achievementCategory=button.dataset.achievementFilter;filterAchievements();}));}
 function toast(message) { const el = document.querySelector('.toast'); if (!el) return; el.textContent = message; el.classList.add('show'); clearTimeout(toastTimeout); toastTimeout=setTimeout(()=>el.classList.remove('show'),3500); }
 const themeButton=document.querySelector('.theme-button');
-function syncThemeButton(){const dark=document.documentElement.dataset.theme==='dark';themeButton?.setAttribute('aria-label',dark?'Switch to daylight theme':'Switch to night theme');themeButton?.setAttribute('aria-pressed',String(dark));const color=document.querySelector('meta[name="theme-color"]');if(color)color.content=dark?'#0b1428':'#f7faff';}
-themeButton?.addEventListener('click',()=>{const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;try{localStorage.setItem('cloud-lab-theme',theme);}catch{}syncThemeButton();toast(`${theme==='dark'?'Night':'Daylight'} theme enabled`);});
+function syncThemeButton(){const dark=document.documentElement.dataset.theme==='dark';themeButton?.setAttribute('aria-label',dark?'Switch to daylight theme':'Switch to dusk theme');themeButton?.setAttribute('aria-pressed',String(dark));const color=document.querySelector('meta[name="theme-color"]');if(color)color.content=dark?'#e8dbc0':'#f5eedc';}
+themeButton?.addEventListener('click',()=>{const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;try{localStorage.setItem('cloud-lab-theme',theme);}catch{}syncThemeButton();toast(`${theme==='dark'?'Dusk':'Daylight'} theme enabled`);});
 syncThemeButton();
 const menu = document.querySelector('.menu-button');
 menu?.addEventListener('click',()=>{const expanded=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(expanded));menu.setAttribute('aria-label',expanded?'Close navigation':'Open navigation');document.querySelector('.navigation')?.classList.toggle('open',expanded);});
@@ -68,3 +69,4 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('main section[id]').forEach(section=>observer.observe(section));
 }
 initCloudEffects();
+initGrantha();

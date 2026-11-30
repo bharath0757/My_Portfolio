@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateContent, escapeHtml as e } from '../src/content.mjs';
 import { documentPage, renderHome, renderProject, renderEditor } from '../src/templates.mjs';
+import { minify } from 'terser';
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const output = path.join(root, 'dist');
@@ -13,9 +14,16 @@ export async function build(contentOverride, { includeEditor = false } = {}) {
   await fs.rm(output,{recursive:true,force:true});
   await fs.mkdir(path.join(output,'assets'),{recursive:true});
   await fs.cp(path.join(root,'public'),output,{recursive:true});
-  for(const file of ['finishing.css','project-filter.mjs','project-media.css','cloud-theme.css','cloud-motion.js','styles.css','achievements.css','achievement-filter.mjs','theme.js','app.js','editor.js','content.mjs','templates.mjs'])await fs.copyFile(path.join(root,'src',file),path.join(output,'assets',file));
+  for(const file of ['grantha-materials.js','grantha-boot.js','grantha.css','grantha.js','grantha-template.mjs','grantha-scene.js','grantha-page.mjs','finishing.css','project-filter.mjs','project-media.css','cloud-theme.css','cloud-motion.js','styles.css','achievements.css','achievement-filter.mjs','theme.js','app.js','editor.js','content.mjs','templates.mjs'])await fs.copyFile(path.join(root,'src',file),path.join(output,'assets',file));
+  await fs.mkdir(path.join(output,'assets/vendor'),{recursive:true});
+  for(const file of ['three.module.js','three.core.js']){
+    const source=await fs.readFile(path.join(root,'node_modules/three/build',file),'utf8');
+    const result=await minify(source,{module:true,compress:true,mangle:true,format:{comments:/@license|@preserve/}});
+    await fs.writeFile(path.join(output,'assets/vendor',file),result.code);
+  }
+  await fs.copyFile(path.join(root,'node_modules/three/LICENSE'),path.join(output,'assets/vendor/three-LICENSE.txt'));
   const write=async(file,text)=>{const dest=path.join(output,file);await fs.mkdir(path.dirname(dest),{recursive:true});await fs.writeFile(dest,text);};
-  const title=`${data.profile.name} | Cloud Lab`;
+  const title=`${data.profile.name} | The Engineering Grantha`;
   await write('index.html',documentPage(title,data.profile.intro,renderHome(data),'./',{siteUrl:data.profile.siteUrl}));
   for(const project of data.projects)await write(`projects/${project.slug}/index.html`,documentPage(`${project.name} | ${data.profile.name}`,project.summary||project.description,renderProject(data,project),'../../',{page:project.slug,siteUrl:data.profile.siteUrl}));
   // The production editor is rendered only by the authenticated server function.
