@@ -2,7 +2,7 @@
 
 Repository: **bharath0757/My_Portfolio**. Production branch: **main**.
 
-The current public deployment is **Firebase Hosting** at **https://bharathgurram-myportfolio.xyz/** (default Firebase URL: **https://bharathgurram-portfolio.web.app/**, alternate: **https://bharathgurram-portfolio.firebaseapp.com/**). Firebase project: `studio-1734394732-687f5`; Hosting site: `bharathgurram-portfolio`.
+The current public deployment is **Firebase Hosting** at **https://bharathgurram-myportfolio.cv/** (default Firebase URL: **https://bharathgurram-portfolio.web.app/**, alternate: **https://bharathgurram-portfolio.firebaseapp.com/**). Firebase project: `studio-1734394732-687f5`; Hosting site: `bharathgurram-portfolio`.
 
 Firebase serves static files only; no GitHub login or write API runs on this host. Edit using the local studio, then verify and publish when ready. The GitHub workflow verifies changes but does not deploy them. Vercel deployments are intentionally disabled by `"ignoreCommand": "exit 0"` in `vercel.json`.
 
