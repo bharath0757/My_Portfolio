@@ -15,7 +15,7 @@ export function initGrantha() {
   workspaceObserver.observe(workspace);
   const reduced=matchMedia('(prefers-reduced-motion: reduce)'),small=matchMedia('(max-width: 700px)');
   let reader=false,current=Math.max(0,chapterFromHash(location.hash,ids)),busy=false,sequence=0,pavilion=null,pageTurn=null,disposed=false;
-  const work=sections.find(s=>s.id==='work'),spreads=[...work.querySelectorAll('.project-row'),work.querySelector('.project-explorer')];
+  const work=sections.find(s=>s.id==='work'),collection=work.querySelector('.collection-details'),spreads=[...work.querySelectorAll('.project-row'),collection||work.querySelector('.project-explorer')];
   let spread=spreads.length-1;
   const spreadNav=document.createElement('nav');spreadNav.className='spread-nav';spreadNav.setAttribute('aria-label','Project spreads');
   const spreadButtons=spreads.map((node,i)=>{const button=document.createElement('button');button.type='button';button.className='button button-outline';button.textContent=i===spreads.length-1?'All projects':node.querySelector('h3').textContent;button.addEventListener('click',()=>showSpread(i));spreadNav.append(button);return button;});
@@ -28,6 +28,7 @@ export function initGrantha() {
     body.classList.toggle('reader-mode',reader);body.classList.add('grantha-enhanced');
     sections.forEach((section,i)=>{section.hidden=!reader&&i!==current;});
     spreads.forEach((node,i)=>{node.hidden=!reader&&i!==spread;});spreadNav.hidden=reader;
+    if(collection)collection.open=reader||spread===spreads.length-1;
     spreadButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===spread)));
     bookmarks.forEach((a,i)=>{if(i===current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
     previous.disabled=current===0;next.disabled=current===sections.length-1;navigation.hidden=reader;

@@ -13,5 +13,5 @@ export function bendPage(progress, width=2.8, segments=48) {
 }
 export function chapterFromHash(hash, ids) {
   let id;try{id=decodeURIComponent(hash.replace(/^#/,''));}catch{return -1;}
-  return ids.indexOf(id);
+  return ids.indexOf(id==='collection'?'work':id==='cloud-lab'?'architecture':id);
 }

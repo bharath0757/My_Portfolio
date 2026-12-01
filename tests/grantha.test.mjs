@@ -42,4 +42,20 @@ test('page bending keeps the spine anchored, preserves arc length and returns fl
 test('unknown and malformed chapter links remain safe',()=>{
   const ids=chapters.map(c=>c[0]);assert.equal(chapterFromHash('#work',ids),2);
   assert.equal(chapterFromHash('#missing',ids),-1);assert.equal(chapterFromHash('#%zz',ids),-1);
+  assert.equal(chapterFromHash('#collection',ids),2);
+  assert.equal(chapterFromHash('#cloud-lab',ids),3);
+});
+
+test('current engineering evidence and structured credentials remain available in the manuscript',()=>{
+  const html=renderHome(data);
+  for(const project of data.projects.filter(p=>p.featured!==false&&p.caseStudy)){
+    for(const field of ['problem','ownership','testing','limitations']){
+      for(const paragraph of String(project.caseStudy[field]).split(/\n\s*\n/))assert.ok(html.includes(escapeHtml(paragraph)),`${project.slug}: ${field}`);
+    }
+  }
+  for(const record of data.training){
+    assert.ok(html.includes(escapeHtml(record.title)));
+    if(record.credentialId)assert.ok(html.includes(escapeHtml(record.credentialId)));
+  }
+  assert.ok(html.includes('id="cloud-lab"'));
 });

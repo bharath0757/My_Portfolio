@@ -61,7 +61,7 @@ test('owner callback issues a secure encrypted session and scopes the token exch
 test('authenticated status retrieves latest repository content and exposes only a CSRF token',async()=>{
  const fetcher=async url=>response(url.endsWith('/user')?{id:Number(OWNER_ID)}:{sha:'a'.repeat(40),content:Buffer.from(JSON.stringify(data)).toString('base64')});
  const result=await request(handler(fetcher),{action:'status'}),status=JSON.parse(result.body);
- assert.equal(result.status,200);assert.equal(status.mode,'github');assert.equal(status.content.projects.length,19);assert.equal(status.token,'test-csrf');assert.equal(status.maxUploadBytes,MAX_HOSTED_UPLOAD);assert.ok(!result.body.includes('test-only-token'));
+ assert.equal(result.status,200);assert.equal(status.mode,'github');assert.equal(status.content.projects.length,data.projects.length);assert.equal(status.token,'test-csrf');assert.equal(status.maxUploadBytes,MAX_HOSTED_UPLOAD);assert.ok(!result.body.includes('test-only-token'));
 });
 test('uploaded files are staged as GitHub blobs with signed paths, not published before Save',async()=>{
  const pdf=await fs.readFile(new URL('../public/assets/Bharath_Gurram_CV.pdf',import.meta.url));const calls=[];

@@ -30,6 +30,21 @@ export function validateContent(data) {
     if (!project || typeof project !== 'object') { errors.push(`${path} must be an object.`); continue; }
     if(project.filters!==undefined)for(const filter of array(project.filters,`${path}.filters`,4))if(!PROJECT_FILTERS.includes(filter))errors.push(`${path}.filters must use Cloud, AI, Full Stack, or Frontend.`);
     if(project.featured!==undefined&&typeof project.featured!=='boolean') errors.push(`${path}.featured must be true or false.`);
+    if(project.collectionGroup!==undefined&&!['','application','exercise','experiment'].includes(project.collectionGroup)) errors.push(`${path}.collectionGroup must be application, exercise, or experiment (or empty for automatic grouping).`);
+    if(project.architectureNote!==undefined)string(project.architectureNote,`${path}.architectureNote`);
+    if(project.caseStudy!==undefined){
+      const study=project.caseStudy;
+      if(!study||typeof study!=='object'||Array.isArray(study))errors.push(`${path}.caseStudy must be an object.`);
+      else{
+        for(const field of ['problem','ownership','testing','limitations'])string(study[field],`${path}.caseStudy.${field}`);
+        for(const field of ['implementation','challenges'])for(const [j,item] of array(study[field],`${path}.caseStudy.${field}`,15).entries())string(item,`${path}.caseStudy.${field}[${j}]`);
+        if(study.evidence!==undefined)for(const [j,item] of array(study.evidence,`${path}.caseStudy.evidence`,12).entries()){
+          const evidencePath=`${path}.caseStudy.evidence[${j}]`;
+          if(!item||typeof item!=='object'||Array.isArray(item)){errors.push(`${evidencePath} must be an object.`);continue;}
+          string(item.label,`${evidencePath}.label`,{required:true});string(item.url,`${evidencePath}.url`,{required:true});url(item.url,`${evidencePath}.url`);
+        }
+      }
+    }
     if(project.visibility!==undefined&&!['public','private'].includes(project.visibility)) errors.push(`${path}.visibility must be public or private.`);
     if(project.visibility==='private'&&project.repository) errors.push(`${path}: private projects must not display a public source link.`);
     for (const field of ['slug','name','category','summary','description','status','year','deployment','cloudFocus','repository','demo','image','imageAlt']) string(project[field], `${path}.${field}`, { required: ['slug','name','description'].includes(field) });
@@ -50,6 +65,12 @@ export function validateContent(data) {
       for (const field of ['id','name','technology','detail']) string(node[field], `${path}.architecture[${j}].${field}`, { required: true });
       if (!/^[a-z][a-z0-9-]*$/.test(node.id || '') || componentIds.has(node.id)) errors.push(`${path}.architecture[${j}].id must be a unique lowercase ID.`);
       componentIds.add(node.id);
+    }
+    if(project.architectureEdges!==undefined)for(const [j,edge] of array(project.architectureEdges,`${path}.architectureEdges`,24).entries()){
+      const edgePath=`${path}.architectureEdges[${j}]`;
+      if(!edge||typeof edge!=='object'||Array.isArray(edge)){errors.push(`${edgePath} must be an object.`);continue;}
+      for(const field of ['from','to','label'])string(edge[field],`${edgePath}.${field}`,{required:true});
+      if(!componentIds.has(edge.from)||!componentIds.has(edge.to)||edge.from===edge.to)errors.push(`${edgePath} must connect two different existing component IDs.`);
     }
   }
   for (const [i, group] of array(data.skills, 'skills', 12).entries()) {

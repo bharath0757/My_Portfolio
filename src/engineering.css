@@ -1,0 +1,48 @@
+/* Small, dependency-free engineering presentation layer. */
+.deployment-flow{margin:0;padding:30px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,var(--surface),var(--soft));box-shadow:var(--sky-shadow)}
+.deployment-flow figcaption strong{font-size:26px;letter-spacing:-.04em;display:block;color:var(--ink)}
+.deployment-flow figcaption p,.flow-footnote{font-size:12px;line-height:1.7;color:var(--muted)}
+.deployment-flow svg{width:100%;height:auto;margin-block:15px;overflow:visible}
+.flow-track{stroke:var(--line);stroke-width:3;fill:none}
+.flow-signal{stroke:var(--teal);stroke-width:3;fill:none;stroke-dasharray:12 480;animation:flow-travel 9s linear infinite}
+.flow-node rect{fill:url(#flow-fill);stroke:var(--line);stroke-width:1.5}
+.flow-node path{fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.flow-node text{text-anchor:middle;fill:var(--muted);font:11px var(--mono);letter-spacing:.08em}
+.flow-footnote{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:16px}
+.flow-footnote>span:first-child{color:var(--teal);font:20px var(--mono)}
+@keyframes flow-travel{to{stroke-dashoffset:-492}}
+.sky-stars{display:none}.sky-drift{animation:none;opacity:.2}
+.hero-socials{flex-wrap:wrap}.hero-socials a,.navigation a,.text-link{min-height:44px;display:inline-flex;align-items:center}
+:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+.project-art img,.repository-cover img{width:100%;height:100%;object-fit:contain;transition:transform .3s ease}
+.project-art-link:focus-visible{outline-offset:-5px}
+.project-row:focus-within,.repository-card:focus-within{border-color:var(--teal);box-shadow:var(--sky-shadow)}
+.deployment-label i{background:var(--muted);box-shadow:none}
+.project-art{aspect-ratio:16/9}.project-art.art-large{aspect-ratio:2.1}
+.case-study-editor{margin-top:25px;padding-top:20px;border-top:1px solid var(--line)}.case-study-editor>summary{cursor:pointer;min-height:44px;font-weight:600}.case-study-editor>h4{margin-block:22px 16px}.case-study-editor>.remove-item{margin-left:20px}.case-study-editor .editor-card{margin-top:12px}
+@media(hover:hover) and (pointer:fine){.project-art-link:hover img,.repository-cover:hover img{transform:scale(1.025)}}
+.collection-details{margin-top:55px;border-block:1px solid var(--line)}
+.collection-details>summary{padding:25px 4px;cursor:pointer;font-size:20px;font-weight:600;color:var(--ink)}
+.collection-details>summary span{font-size:13px;font-weight:400;color:var(--muted);margin-left:10px}
+.collection-details .project-explorer{border:0;margin:0;padding-block:20px 30px}
+.collection-group{margin-top:32px}.collection-group>h4{font-size:21px;letter-spacing:-.03em}.collection-group>p{font-size:13px;margin-block:7px 20px}
+.collection-group .repository-grid{margin-top:0}.collection-group[hidden]{display:none}
+.case-navigation{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}.case-navigation a{padding:10px 13px;border:1px solid var(--line);border-radius:8px;font-size:12px;min-height:44px;display:inline-flex;align-items:center}
+.case-navigation a:hover{background:var(--soft);border-color:var(--teal)}
+.engineering-section{margin-block:60px;max-width:880px;scroll-margin-top:110px}.engineering-section h2{font-size:clamp(28px,4vw,38px);margin-bottom:22px}.engineering-section p,.engineering-section li{font-size:15px;line-height:1.9;color:var(--muted)}
+.engineering-section h3,.deployment-showcase h3{font-size:19px;letter-spacing:-.025em;line-height:1.4;margin-block:25px 12px}
+.ownership-note{border-left:2px solid var(--teal);padding-left:22px;margin-top:25px}.ownership-note h3{font-size:16px}.ownership-note p{font-size:14px}
+.implementation-list{list-style:none;padding:0;margin:25px 0;display:grid;gap:12px}.implementation-list li{display:grid;grid-template-columns:32px 1fr;gap:15px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.implementation-list .micro{color:var(--teal);padding-top:4px}
+.engineering-challenges{padding-left:20px;display:grid;gap:12px}.verification-section,.limitations-section{padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--soft)}
+.case-evidence ul{padding-left:20px}.case-evidence a{color:var(--teal);text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.architecture{scroll-margin-top:110px}.architecture-tabs[hidden]{display:none}.diagram-map{position:relative;display:grid;grid-template-columns:repeat(var(--diagram-columns),minmax(0,1fr));grid-auto-rows:145px;gap:0;margin-inline:-12px}
+.diagram-map>button{position:relative;z-index:1;margin:14px 18px;padding:12px;align-self:stretch}.diagram-map .micro{margin-bottom:7px}.diagram-map small{font-size:11px;line-height:1.5}.diagram-map strong{font-size:14px}
+.diagram-connections{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.diagram-connections>path{fill:none;stroke:var(--muted);stroke-width:1.4;opacity:.4}.diagram-connections>path.active-edge{stroke:var(--teal);stroke-width:2.5;opacity:1}.diagram-connections marker path{fill:var(--muted)}
+.architecture-relationships{margin-top:25px;font-size:13px}.architecture-relationships summary,.deployment-showcase summary{min-height:44px;cursor:pointer;color:var(--teal);padding-block:10px}.architecture-relationships ul{padding-left:20px;display:grid;gap:12px}.architecture-relationships li>span{display:block;color:var(--muted);margin-top:3px}
+.architecture-panel h3{font-size:17px}.architecture-panel p{font-size:14px}.deployment-story{scroll-margin-top:110px}
+.deployment-showcase{background:var(--soft);border-block:1px solid var(--line)}.deployment-showcase .section-heading>p{max-width:350px}.deployment-status{display:flex;gap:14px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.8}.deployment-status .tag{flex-shrink:0;background:var(--surface)}
+.deployment-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;margin-block:18px 35px}.deployment-grid p,.pipeline-note p,.troubleshooting-list{font-size:14px;line-height:1.9}.deployment-grid .text-link{margin-top:15px;font-size:13px}.deployment-grid pre{padding:18px;border:1px solid var(--line);border-radius:10px;overflow:auto;background:var(--surface);color:var(--ink);font:12px/1.9 var(--mono)}.deployment-grid details p{font-size:12px;margin-top:12px}.troubleshooting-list{padding-left:20px}.troubleshooting-list li{margin-bottom:9px}
+.pipeline-note{padding:28px;background:var(--surface);border:1px solid var(--line);border-radius:16px}.pipeline-note .eyebrow{margin-bottom:8px}.pipeline-note h3{margin-top:0}.pipeline-note p+p{margin-top:13px}.deployment-evidence{display:flex;gap:15px;flex-wrap:wrap;margin-top:20px}.deployment-evidence a{font-size:13px;color:var(--teal);min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:800px){.deployment-flow{padding:24px}.hero-cloud-workspace{width:min(520px,100%)}.deployment-grid{gap:25px}.diagram-map{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:10px;margin-inline:0}.diagram-map>button{margin:0;min-height:115px}.diagram-connections{display:none}}
+@media(max-width:600px){.deployment-flow{padding:22px 17px}.deployment-flow figcaption strong{font-size:23px}.deployment-flow .eyebrow{font-size:9px}.flow-footnote{font-size:11px}.collection-details>summary{font-size:18px}.collection-details>summary span{display:block;margin:8px 0 0}.deployment-grid{grid-template-columns:1fr;gap:0}.deployment-status{flex-direction:column;gap:10px}.pipeline-note{padding:22px}.engineering-section{margin-block:40px}.engineering-section p,.engineering-section li{font-size:14px}.verification-section,.limitations-section{padding:23px}.implementation-list li{padding:16px;gap:9px}.case-navigation{gap:6px}.case-navigation a{padding:10px;font-size:11px}.diagram-map small{font-size:10px}.diagram-map>button{padding:12px}.architecture-header>p{font-size:12px}.architecture-panel h3{font-size:16px}.project-art.art-large{aspect-ratio:16/9}}
+@media(prefers-reduced-motion:reduce){.flow-signal{animation:none}.project-art img,.repository-cover img{transform:none!important}}

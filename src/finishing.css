@@ -63,3 +63,27 @@ body,.site-header,.hero-copy,.recruiter-card,.repository-card,.skill-group,.lear
 @media(max-width:600px){.hero-copy{padding:15px}.hero h1{font-size:clamp(38px,10.6vw,60px)}.hero-intro{font-size:15px}.hero-actions{gap:8px}.hero-actions .button{padding:12px 13px}.hero-grid{gap:20px}.hero-bottom>.micro{max-width:160px}.recruiter-section{padding-top:25px}.recruiter-card{grid-template-columns:1fr;padding:23px;gap:25px}.recruiter-heading h2 br{display:none}.recruiter-heading h2{font-size:28px}.recruiter-actions{gap:8px}.recruiter-actions .text-link{width:100%;justify-content:flex-start;margin:0}.project-controls{gap:18px}.project-filters{gap:8px}.project-filters button{padding-inline:13px}.repository-grid{grid-template-columns:1fr}.project-row{padding:0;gap:0}.project-info{padding:22px}.repository-card{padding:22px}.photo-upload{align-items:flex-start}.photo-upload input{width:100%;min-width:0;font-size:14px}.studio-workspace{padding-inline:16px}.studio-header{gap:12px;padding-inline:16px}.studio-header .brand{font-size:19px}.editor-card{padding:16px}.editor-field input,.editor-field textarea{font-size:16px;min-width:0;max-width:100%}.editor-field{min-width:0}.editor-fields{min-width:0}.editor-toolbar .button{font-size:12px;min-height:44px}.editor-toolbar{padding:12px 0}.nav-wrap{gap:8px}.brand{font-size:19px;gap:6px}.nav-actions{gap:4px}.icon-button{width:44px;height:44px}.brand svg{width:23px}.nav-wrap{height:72px}.project-gallery-grid{gap:16px}.project-gallery figcaption{overflow-wrap:anywhere}.case-links{flex-wrap:wrap}.architecture-panel{flex-direction:column}.architecture-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.stack-details dt,.stack-details dd{overflow-wrap:anywhere}.contact-section h2{font-size:34px}.project-art .art-corner{max-width:calc(100% - 35px);font-size:8px}.footer>div{flex-wrap:wrap}}
 @media(max-width:360px){.container{width:calc(100% - 28px)}.nav-wrap .brand{font-size:17px}.nav-wrap .brand svg{display:none}.hero-copy{padding:12px}.hero-socials{gap:12px;flex-wrap:wrap}.hero h1{font-size:38px}.recruiter-card{padding:20px}.cp-service small{max-width:100px}.architecture-tabs{grid-template-columns:1fr}.toolkit-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.sky-drift{translate:0 0}}
+
+/* Certificates use the full journey width and a consistent reading order. */
+.journey-learning{grid-column:1/-1;min-width:0;border-top:1px solid var(--line);padding-top:42px}
+.learning-section-heading{margin-bottom:26px}
+.learning-section-heading .eyebrow{margin-bottom:10px}
+.journey-learning .training-heading{margin:0;font-size:clamp(24px,3vw,30px);line-height:1.3;letter-spacing:-.035em}
+.journey-learning .training-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+.journey-learning .learning-entry{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:0;min-width:0;margin:0;padding:25px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.learning-entry-top{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:28px;margin-bottom:18px}
+.learning-index{font-size:11px;color:var(--muted)}
+.learning-type{font-size:11px;font-weight:550;line-height:1.5;color:var(--teal);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:4px 9px;max-width:100%;overflow-wrap:anywhere}
+.learning-entry-body{min-width:0;padding-bottom:22px}
+.learning-entry-body h4{font-size:18px;font-weight:650;line-height:1.45;letter-spacing:-.02em;overflow-wrap:anywhere}
+.learning-entry-body .learning-provider{margin-top:7px;font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.learning-meta{display:grid;gap:9px;margin:18px 0 0;padding:0;min-width:0}
+.learning-meta>div{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:baseline;gap:12px}
+.learning-meta dt{font-size:12px;line-height:1.65;color:var(--muted)}
+.learning-meta dd{margin:0;font-size:12px;line-height:1.65;color:var(--ink);overflow-wrap:anywhere}
+.learning-entry-footer{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.learning-entry-footer .text-link{justify-content:space-between;gap:16px;width:100%;min-height:44px;font-size:13px;color:var(--teal);line-height:1.6}
+.learning-entry-footer .text-link svg{width:16px;height:16px;flex-shrink:0}
+.journey-learning .learning-entry:focus-within{border-color:var(--teal)}
+@media(max-width:700px){.journey-learning{padding-top:30px}.journey-learning .training-list{grid-template-columns:1fr;gap:16px}.journey-learning .learning-entry{padding:21px}.learning-section-heading{margin-bottom:22px}.learning-entry-body h4{font-size:17px}}
+@media(max-width:360px){.learning-meta>div{grid-template-columns:86px minmax(0,1fr);gap:8px}.journey-learning .learning-entry{padding:18px}}
