@@ -44,7 +44,8 @@ export async function initContinuousBook(){
   document.body.insertBefore(shell,originalMain);document.body.classList.add('continuous-mode');originalMain.hidden=true;document.querySelector('.skip')?.setAttribute('href','#book-stage');delete document.documentElement.dataset.granthaBoot;
   const stage=shell.querySelector('.continuous-stage'),left=shell.querySelector('.folio-left'),right=shell.querySelector('.folio-right');
   const query=selector=>shell.querySelector(selector),announcement=query('.continuous-announcement'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let reader=false,open=false,moving=false,renderer=null,disposed=false,sequence=0,pending=null,gesture=null,dragFrame=0,dimensions,viewport,revision=0,layoutSerial=0;
+  let initialAction=null;const rememberInitialAction=event=>{const button=event.target.closest('button');if(button||stage.contains(event.target)){event.preventDefault();event.stopImmediatePropagation();initialAction=button||query('[data-book-open]');announcement.textContent='Loading portfolio content…';}};shell.addEventListener('click',rememberInitialAction,true);
+  let graphicsStarted=false,reader=false,open=false,moving=false,renderer=null,disposed=false,sequence=0,pending=null,gesture=null,dragFrame=0,dimensions,viewport,revision=0,layoutSerial=0;
   let chapter='about',project=null,pageIndex=0,pages=[],blocks=[],title='About the author',returnState=null,category='All',search='',paperURL='',lastHistory=location.href;
   const destinations=new Map(),imageCache=new Map(),projectCache=new Map(),chapterBlocks=new Map(),diagrams=new Map();
   const measuring=document.createElement('canvas').getContext('2d',{willReadFrequently:true}),font=size=>`${size}px Georgia, serif`,measure=(value,size)=>{measuring.font=font(size);return measuring.measureText(value).width;};
@@ -192,7 +193,7 @@ export async function initContinuousBook(){
     const url=new URL(location.href);if(reader)url.searchParams.set('reader','1');else url.searchParams.delete('reader');history.replaceState(null,'',url);lastHistory=location.href;
     document.body.classList.toggle('continuous-mode',!reader);document.body.classList.toggle('reader-mode',reader);originalMain.hidden=!reader;shell.classList.toggle('reader-active',reader);stage.hidden=reader;query('.continuous-navigation').hidden=reader;query('.continuous-filter').hidden=reader;query('[data-book-reader]').textContent=reader?'Return to 3D book':'Quick Reader';
     if(reader){renderer?.stop().catch?.(()=>{});originalMain.querySelectorAll('[hidden]').forEach(n=>{if(n.matches('.grantha-chapter,.project-row,.collection-details'))n.hidden=false;});window.scrollTo(0,0);}
-    else{window.scrollTo(0,0);resizeLayout();if(renderer)renderer.resize(viewport);sync();}
+    else{window.scrollTo(0,0);resizeLayout();if(renderer)renderer.resize(viewport);sync();startGraphics();}
   }
   originalMain.addEventListener('click',event=>{const link=event.target.closest('a');if(reader&&link&&new URL(link.href).origin===location.origin&&link.href.includes('/projects/')){const url=new URL(link.href);url.searchParams.set('reader','1');link.href=url.href;}});
   query('[data-book-open]').addEventListener('click',openBook);query('[data-book-close]').addEventListener('click',closeBook);query('[data-book-next]').addEventListener('click',()=>step(1));query('[data-book-previous]').addEventListener('click',()=>step(-1));query('[data-book-back]').addEventListener('click',backToProjects);
@@ -252,11 +253,12 @@ export async function initContinuousBook(){
   const pause=()=>{syncMotion();if(document.hidden||still()){++sequence;gesture=null;pending=null;renderer?.open(open?1:0,{instant:true}).catch(graphicsFailed);setBusy(false);sync();}if(renderer)renderer.resize({...viewport,hidden:document.hidden}).catch(graphicsFailed);};document.addEventListener('visibilitychange',pause);reduced.addEventListener('change',pause);const motionObserver=new MutationObserver(pause);motionObserver.observe(document.documentElement,{attributes:true,attributeFilter:['data-motion']});
   blocks=chapterBlocks.get('about');await document.fonts.ready;resizeLayout();
   const initial=new URL(location.href),initialSlug=initial.pathname.match(/\/projects\/([^/]+)\//)?.[1]||(initial.searchParams.get('preview')==='1'?initial.searchParams.get('project'):null);let initialChapter=initial.hash.slice(1);initialChapter=initialChapter==='collection'?'work':initialChapter==='cloud-lab'?'architecture':initialChapter;
-  if(initialSlug)await select('work',{slug:initialSlug,historyUpdate:false,anchor:initial.searchParams.get('folio')});else if(chapters.some(c=>c[0]===initialChapter))await select(initialChapter,{historyUpdate:false,anchor:initial.searchParams.get('folio')});observer.observe(stage);if(initial.searchParams.get('reader')==='1')showReader(true);
-  (async()=>{try{const created=await createBookRenderer(query('canvas'),{viewport,name:data.profile.name,onFailure:graphicsFailed,onPose:pose=>{shell.classList.toggle('is-animating',pose.turning||pose.open>0&&pose.open<1);shell.dataset.coverProgress=pose.open.toFixed(3);shell.dataset.detail=String(pose.quality);}});if(disposed){created.dispose();return;}
+  if(initialSlug)await select('work',{slug:initialSlug,historyUpdate:false,anchor:initial.searchParams.get('folio')});else if(chapters.some(c=>c[0]===initialChapter))await select(initialChapter,{historyUpdate:false,anchor:initial.searchParams.get('folio')});observer.observe(stage);if(initial.searchParams.get('reader')==='1')showReader(true);shell.removeEventListener('click',rememberInitialAction,true);initialAction?.click();
+  async function startGraphics(){if(graphicsStarted||reader||disposed)return;graphicsStarted=true;try{const created=await createBookRenderer(query('canvas'),{viewport,name:data.profile.name,onFailure:graphicsFailed,onPose:pose=>{shell.classList.toggle('is-animating',pose.turning||pose.open>0&&pose.open<1);shell.dataset.coverProgress=pose.open.toFixed(3);shell.dataset.detail=String(pose.quality);}});if(disposed){created.dispose();return;}
     let preparedRevision,preparedOpen;
     do{preparedRevision=revision;preparedOpen=open;await created.resize(viewport);await created.paper(rasterSize());await created.show(await cacheSpread(pageIndex,{pages,revision},created));await created.open(preparedOpen?1:0,{instant:true});}while(!disposed&&(preparedRevision!==revision||preparedOpen!==open));
     if(disposed){created.dispose();return;}renderer=created;shell.classList.add('graphics-ready');sync();prewarm();
-  }catch(error){graphicsFailed(error);}})();
+  }catch(error){graphicsFailed(error);}}
+  startGraphics();
   addEventListener('pagehide',event=>{if(event.persisted){pause();return;}disposed=true;++sequence;observer.disconnect();motionObserver.disconnect();renderer?.dispose();removeEventListener('popstate',onHistory);removeEventListener('hashchange',onHistory);},{once:true});
 }
