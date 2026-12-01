@@ -138,12 +138,21 @@ export async function initContinuousBook(){
   async function select(id,{slug=null,historyUpdate=true,anchor=null,focus=true}={}){
     const ticket=++sequence;pending=null;gesture=null;setBusy(true);renderer?.stop().catch?.(()=>{});
     try{const next=slug?await projectBlocks(slug):id==='work'?directory():chapterBlocks.get(id);if(ticket!==sequence)return;
-      project=slug;chapter=id;title=slug?data.projects.find(p=>p.slug===slug).name:chapters.find(c=>c[0]===id)[2];blocks=next;open=true;resizeLayout(anchor);
+      project=slug;chapter=id;title=slug?data.projects.find(p=>p.slug===slug).name:chapters.find(c=>c[0]===id)[2];blocks=next;open=true;resizeLayout(anchor);warmAssets();
       if(renderer){await renderer.resize(viewport);await renderer.paper(rasterSize());const keys=await cacheSpread(pageIndex);if(ticket!==sequence)return;await renderer.show(keys);if(ticket!==sequence)return;await renderer.open(1,{instant:true});}
       if(ticket!==sequence)return;sync();if(historyUpdate)writeHistory();if(focus)focusLeaf();
     }catch(error){announcement.textContent=error.message+' Quick Reader remains available.';}finally{if(ticket===sequence){setBusy(false);prewarm();}}
   }
-  function prewarm(){const generation=revision;setTimeout(async()=>{if(disposed||moving||generation!==revision)return;for(const dir of [-1,1]){const dest=await destination(dir);if(!dest||dest.close||moving||generation!==revision)continue;if(renderer)await cacheSpread(dest.index,dest.model||{pages,revision});}},120);}
+  function warmAssets(dest=null){
+    const model=dest?.model||{pages,chapter,project},start=dest?.index??pageIndex,stride=dimensions.single?1:2;
+    const upcoming=model.pages.slice(start,start+stride*4);
+    if(upcoming.length<stride*4&&!model.project){const next=chapters[chapters.findIndex(c=>c[0]===model.chapter)+1];if(next&&next[0]!=='work')upcoming.push(...paginate(chapterBlocks.get(next[0]),{...dimensions,measure,title:next[2]}).slice(0,stride*2));}
+    // Start network decoding during the preceding turn, without painting or uploading
+    // graphics while its geometry is moving. Residency remains bounded separately.
+    const sources=[...new Set(upcoming.flatMap(page=>page.items.filter(item=>item.type==='image').map(item=>item.src)))].slice(0,6);
+    for(const src of sources)imageFor(src);
+  }
+  function prewarm(){warmAssets();const generation=revision;setTimeout(async()=>{if(disposed||moving||generation!==revision)return;for(const dir of [-1,1]){const dest=await destination(dir);if(!dest||dest.close||moving||generation!==revision)continue;if(renderer)await cacheSpread(dest.index,dest.model||{pages,revision});}},120);}
   async function openBook(){if(moving)return;const ticket=++sequence;setBusy(true);try{if(renderer){await renderer.show(await cacheSpread(pageIndex));await renderer.open(1,{instant:still()});}if(ticket!==sequence)return;open=true;sync();writeHistory();focusLeaf();}finally{if(ticket===sequence){setBusy(false);prewarm();}}}
   async function closeBook(){const ticket=++sequence;pending=null;gesture=null;setBusy(true);try{if(renderer)await renderer.open(0,{instant:still()});if(ticket!==sequence)return;open=false;sync();const url=new URL(originalPath.includes('/projects/')?homeURL.pathname:originalPath,baseURL);url.hash='top';history.pushState(null,'',url);lastHistory=location.href;query('[data-book-open]').focus({preventScroll:true});}finally{if(ticket===sequence)setBusy(false);}}
   async function destination(direction){
@@ -170,7 +179,7 @@ export async function initContinuousBook(){
     if(moving){pending=()=>step(direction);return;}if(!open){openBook();return;}
     const ticket=++sequence;setBusy(true);
     try{const dest=await destination(direction);if(!dest||ticket!==sequence)return;if(dest.close){setBusy(false);return closeBook();}
-      const keys=await cacheSpread(dest.index,dest.model||{pages,revision});if(ticket!==sequence)return;
+      warmAssets(dest);const keys=await cacheSpread(dest.index,dest.model||{pages,revision});if(ticket!==sequence)return;
       if(renderer&&!still()){await renderer.beginTurn({keys,dir:direction});await renderer.settleTurn({complete:true});}else if(renderer)await renderer.show(keys);
       if(ticket===sequence)commitDestination(dest);
     }catch(error){graphicsFailed(error);}finally{if(ticket===sequence){setBusy(false);prewarm();drain();}}
@@ -225,7 +234,7 @@ export async function initContinuousBook(){
   stage.addEventListener('pointermove',event=>{
     const g=gesture;if(!g||!g.ready)return;const dx=event.clientX-g.x;if(Math.abs(dx)<8&&!g.moved)return;g.moved=true;
     const now=performance.now();g.velocity=(g.lastX-event.clientX)*g.direction/Math.max(1,now-g.lastTime);g.lastX=event.clientX;g.lastTime=now;g.progress=Math.max(0,Math.min(1,(-dx*g.direction)/dimensions.width));
-    if(!g.active){g.active=true;setBusy(true);if(g.kind==='page')g.preparing=(async()=>{g.dest=await destination(g.direction);if(gesture!==g)return;if(!g.dest){g.invalid=true;return;}if(g.dest.close){g.kind='closing';return;}const keys=await cacheSpread(g.dest.index,g.dest.model||{pages,revision});if(gesture===g&&renderer)await renderer.beginTurn({keys,dir:g.direction});})();}
+    if(!g.active){g.active=true;setBusy(true);if(g.kind==='page')g.preparing=(async()=>{g.dest=await destination(g.direction);if(gesture!==g)return;if(!g.dest){g.invalid=true;return;}if(g.dest.close){g.kind='closing';return;}warmAssets(g.dest);const keys=await cacheSpread(g.dest.index,g.dest.model||{pages,revision});if(gesture===g&&renderer)await renderer.beginTurn({keys,dir:g.direction});})();}
     cancelAnimationFrame(dragFrame);dragFrame=requestAnimationFrame(async()=>{if(g.preparing)await g.preparing;if(gesture!==g||g.invalid)return;if(renderer){if(g.kind==='cover'||g.kind==='closing')renderer.dragCover(g.kind==='closing'?1-g.progress:g.progress).catch(graphicsFailed);else renderer.dragTurn(g.progress).catch(graphicsFailed);}else query('.continuous-cover').style.transform=`translate(-50%,-50%) rotateY(${-g.progress*170}deg)`;});
   });
   async function release(event,cancelled=false){
