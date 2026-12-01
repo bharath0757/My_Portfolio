@@ -71,7 +71,7 @@ body:not(.editor-body) .button-primary{border-color:#b4833b;border-radius:7px 2p
 .chapter-heading h2{position:relative;display:table;margin-inline:auto;background:var(--surface);padding-inline:12px}
 /* Continuous book: the original document remains available only through Quick Reader. */
 body.continuous-mode{height:100dvh;overflow:hidden;background:#f5eedc}
-.continuous-mode>.site-header,.continuous-mode>.footer,.continuous-mode>.social-dock,.continuous-mode>main{display:none!important}
+.continuous-mode>.site-header,.continuous-mode>.footer,.continuous-mode>.social-dock,.continuous-mode>.hero-socials,.continuous-mode>main{display:none!important}
 .continuous-shell{--book-ink:#4a3427;--book-line:#c9ad79;position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;background:#f5eedc;color:var(--book-ink)}
 .continuous-header{height:68px;min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 30px;background:#fff9ec;border-bottom:1px solid var(--book-line);z-index:3}
 .continuous-brand{display:flex;align-items:center;gap:10px;flex-shrink:0;color:#4a3427;text-decoration:none}.continuous-brand svg{width:32px;height:30px;color:#a14b2d}.continuous-brand .grantha-brand{font-size:18px}.continuous-brand .grantha-brand b{font-size:23px}
