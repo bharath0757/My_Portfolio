@@ -31,6 +31,6 @@ Browser release checks cover manual cover opening/closing, partial and reverse t
 
 ## Boundaries and tradeoffs
 
-The reading camera settles into an orthographic alignment so HTML remains selectable, sharp and precisely registered with the physical pages. The distant pavilion is procedural and intentionally restrained. It is a contemporary heritage interpretation, not a historical reconstruction or photorealistic scene.
+A perspective camera frames the closed cover and its full hinge movement. Its distance at rest maps each world unit on the reading plane to one CSS pixel, keeping selectable HTML registered with the leaves. The procedural pavilion uses instanced stone bays, lattice, courtyard paving, rocky hills and baked column shadows. Closed-cover pointer movement shifts the scenery slightly. The Contents dialog, corner cues and touch controls operate the same book state.
 
 The frontend does not change APIs, authentication, validation, editor persistence, content schemas, hosting settings, workflows, dependencies, original evidence or project templates. Publishing still uses the existing authorized Firebase process.

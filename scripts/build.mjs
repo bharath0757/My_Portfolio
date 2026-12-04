@@ -15,7 +15,7 @@ export async function build(contentOverride, { includeEditor = false } = {}) {
   await fs.rm(output,{recursive:true,force:true});
   await fs.mkdir(path.join(output,'assets'),{recursive:true});
   await fs.cp(path.join(root,'public'),output,{recursive:true});
-  for(const file of ['landing.css','landing.js','engineering.css','engineering.mjs','grantha-materials.js','grantha-boot.js','grantha.css','grantha.js','grantha-template.mjs','grantha-scene.js','grantha-page.mjs','grantha-motion.mjs','grantha-book.js','grantha-layout.mjs','grantha-renderer.js','grantha-worker.js','finishing.css','project-filter.mjs','project-media.css','cloud-theme.css','cloud-motion.js','styles.css','achievements.css','achievement-filter.mjs','theme.js','app.js','editor.js','content.mjs','templates.mjs'])await fs.copyFile(path.join(root,'src',file),path.join(output,'assets',file));
+  for(const file of ['landing.css','landing.js','engineering.css','engineering.mjs','grantha-materials.js','grantha-boot.js','grantha.css','grantha.js','grantha-template.mjs','grantha-scene.js','grantha-pavilion.js','grantha-page.mjs','grantha-motion.mjs','grantha-book.js','grantha-layout.mjs','grantha-renderer.js','grantha-worker.js','finishing.css','project-filter.mjs','project-media.css','cloud-theme.css','cloud-motion.js','styles.css','achievements.css','achievement-filter.mjs','theme.js','app.js','editor.js','content.mjs','templates.mjs'])await fs.copyFile(path.join(root,'src',file),path.join(output,'assets',file));
   await fs.mkdir(path.join(output,'assets/vendor'),{recursive:true});
   for(const file of ['three.module.js','three.core.js']){
     const source=await fs.readFile(path.join(root,'node_modules/three/build',file),'utf8');

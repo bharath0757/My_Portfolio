@@ -40,7 +40,7 @@ export async function initContinuousBook(){
   document.querySelectorAll('a[href],link[href],img[src]').forEach(node=>{const attribute=node.hasAttribute('href')?'href':'src';node.setAttribute(attribute,absolute(node.getAttribute(attribute),location.href));});
   const brand=document.querySelector('.site-header .brand')?.innerHTML||'GB Profile';
   const shell=document.createElement('div');shell.className='continuous-shell';
-  shell.innerHTML=`<header class="continuous-header"><a class="continuous-brand" href="${baseURL.href}" aria-label="GB Profile home">${brand}</a><nav aria-label="Book controls"><label class="sr-only" for="book-chapter">Chapter</label><select id="book-chapter"><option value="">Chapters</option>${chapters.map(([id,,label])=>`<option value="${id}">${label}</option>`).join('')}</select><a class="book-resume" hidden>Resume</a><a class="book-cv" hidden>CV</a><button type="button" data-book-reader>Quick Reader</button><button type="button" data-book-motion aria-pressed="false">Pause motion</button><button type="button" data-book-theme>Daylight / dusk</button></nav></header><div class="continuous-filter" hidden><label for="book-search">Find a project</label><input id="book-search" type="search" placeholder="Name or technology"><label class="sr-only" for="book-filter">Project category</label><select id="book-filter"></select><span class="book-result-count" role="status"></span></div><main id="book-stage" class="continuous-stage" tabindex="-1" aria-label="Interactive Engineering Grantha"><h1 class="sr-only">The Engineering Grantha</h1><canvas class="continuous-canvas" aria-hidden="true"></canvas><div class="continuous-cover" aria-hidden="true"><span>The Engineering</span><strong>Grantha</strong><span class="cover-name"></span><small>Rooted in heritage. Engineering the future.</small></div><div class="folio-surface folio-left" hidden></div><div class="folio-surface folio-right" hidden></div><nav class="continuous-bookmarks" aria-label="Chapter bookmarks" hidden>${chapters.map(([id,,label],i)=>`<button type="button" data-book-chapter="${id}" title="${label}"><span>${String(i+1).padStart(2,'0')}</span>${label}</button>`).join('')}</nav><div class="continuous-loading" role="status">Preparing your manuscript…</div></main><footer class="continuous-navigation"><button type="button" data-book-close hidden>Close book</button><button type="button" data-book-back hidden>Back to projects</button><button type="button" data-book-previous hidden>← Previous</button><button type="button" data-book-open>Open the Grantha</button><p class="continuous-announcement" role="status" aria-live="polite">Drag the cover to open</p><button type="button" data-book-next hidden>Next →</button></footer>`;
+  shell.innerHTML=`<header class="continuous-header"><a class="continuous-brand" href="${baseURL.href}" aria-label="GB Profile home">${brand}</a><nav aria-label="Book controls"><button type="button" class="book-contents-trigger" aria-haspopup="dialog">Contents</button><label class="sr-only" for="book-chapter">Chapter</label><select id="book-chapter"><option value="">Chapters</option>${chapters.map(([id,,label])=>`<option value="${id}">${label}</option>`).join('')}</select><a class="book-resume" hidden>Resume</a><a class="book-cv" hidden>CV</a><button type="button" data-book-reader>Quick Reader</button><button type="button" data-book-motion aria-pressed="false">Pause motion</button><button type="button" data-book-theme>Daylight / dusk</button></nav></header><div class="continuous-filter" hidden><label for="book-search">Find a project</label><input id="book-search" type="search" placeholder="Name or technology"><label class="sr-only" for="book-filter">Project category</label><select id="book-filter"></select><span class="book-result-count" role="status"></span></div><main id="book-stage" class="continuous-stage" tabindex="-1" aria-label="Interactive Engineering Grantha"><h1 class="sr-only">The Engineering Grantha</h1><canvas class="continuous-canvas" aria-hidden="true"></canvas><div class="continuous-cover" aria-hidden="true"><span>The Engineering</span><strong>Grantha</strong><span class="cover-name"></span><small>Rooted in heritage. Engineering the future.</small></div><div class="folio-surface folio-left" hidden></div><div class="folio-surface folio-right" hidden></div><nav class="continuous-bookmarks" aria-label="Chapter bookmarks" hidden>${chapters.map(([id,,label],i)=>`<button type="button" data-book-chapter="${id}" title="${label}"><span>${String(i+1).padStart(2,'0')}</span>${label}</button>`).join('')}</nav><div class="continuous-loading" role="status">Preparing your manuscript…</div></main><footer class="continuous-navigation"><button type="button" data-book-close hidden>Close book</button><button type="button" data-book-back hidden>Back to projects</button><button type="button" data-book-previous hidden>← Previous</button><button type="button" data-book-open>Open the Grantha</button><span class="turn-hint" hidden>Drag a corner or use Next</span><p class="continuous-announcement" role="status" aria-live="polite">Drag the cover to open</p><button type="button" data-book-next hidden>Next →</button></footer>`;
   document.body.insertBefore(shell,originalMain);document.body.classList.add('continuous-mode');originalMain.hidden=true;document.querySelector('.skip')?.setAttribute('href','#book-stage');delete document.documentElement.dataset.granthaBoot;
   const stage=shell.querySelector('.continuous-stage'),left=shell.querySelector('.folio-left'),right=shell.querySelector('.folio-right');
   const query=selector=>shell.querySelector(selector),announcement=query('.continuous-announcement'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -120,6 +120,7 @@ export async function initContinuousBook(){
     });
     const number=document.createElement('span');number.className='folio-number';number.textContent=String(index+1).padStart(2,'0');element.append(number);
   }
+  let firstTurnHint=true,hintTimer;
   function sync(){
     shell.classList.toggle('is-open',open);shell.classList.toggle('single-leaf',dimensions.single);query('[data-book-open]').hidden=open;query('[data-book-close]').hidden=!open;
     query('[data-book-back]').hidden=!project||!open;query('[data-book-previous]').hidden=!open;query('[data-book-next]').hidden=!open;
@@ -127,6 +128,14 @@ export async function initContinuousBook(){
     query('.continuous-filter').hidden=!open||chapter!=='work'||!!project;query('#book-chapter').value=open?(project?'work':chapter):'';query('.continuous-bookmarks').hidden=!open||reader;query('.continuous-bookmarks').style.setProperty('--folio-width',dimensions.width+'px');query('.continuous-bookmarks').querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.bookChapter===(project?'work':chapter))));
     drawLeaf(left,pageIndex);drawLeaf(right,pageIndex+1);if(dimensions.single)right.hidden=true;
     const x=viewport.width/2,y=(viewport.height-dimensions.height)/2;left.style.left=(dimensions.single?x-dimensions.width/2:x-dimensions.width)+'px';right.style.left=x+'px';left.style.top=right.style.top=y+'px';
+    shell.classList.toggle('can-advance',!query('[data-book-next]').disabled);
+    shell.classList.toggle('can-reverse',!query('[data-book-previous]').disabled);
+    const hint=query('.turn-hint');
+    hint.hidden=!open||!firstTurnHint;
+    if(!hint.hidden&&!hintTimer)hintTimer=setTimeout(()=>{
+      firstTurnHint=false;
+      hint.hidden=true;
+    },6000);
     announcement.textContent=open?`${title} · ${pageIndex+1}${!dimensions.single&&pageIndex+1<pages.length?'–'+(pageIndex+2):''} / ${pages.length}`:'Drag the cover to open';query('.continuous-loading').hidden=true;
   }
   function resizeLayout(anchor=pages[pageIndex]?.anchor){
@@ -172,7 +181,7 @@ export async function initContinuousBook(){
     if(!dimensions.single)target-=target%2;
     return {index:target,model:{pages:newPages,revision:++layoutSerial,blocks:next,title:label,chapter:id,project:slug}};
   }
-  function commitDestination(dest){
+  function commitDestination(dest){firstTurnHint=false;
     if(dest.model){({pages,revision,blocks,title,chapter,project}=dest.model);diagrams.clear();for(const block of blocks)if(block.dialog)diagrams.set(block.dialog,block.detail||block.html);query('#book-search').value=search;query('#book-filter').value=category;}
     pageIndex=dest.index;sync();writeHistory();focusLeaf();
   }
@@ -196,6 +205,40 @@ export async function initContinuousBook(){
     else{window.scrollTo(0,0);resizeLayout();if(renderer)renderer.resize(viewport);sync();startGraphics();}
   }
   originalMain.addEventListener('click',event=>{const link=event.target.closest('a');if(reader&&link&&new URL(link.href).origin===location.origin&&link.href.includes('/projects/')){const url=new URL(link.href);url.searchParams.set('reader','1');link.href=url.href;}});
+  const contents=document.createElement('dialog');
+  contents.className='book-contents';
+  contents.setAttribute('aria-labelledby','contents-heading');
+  contents.innerHTML=`<h2 id="contents-heading">Contents</h2><nav aria-label="Choose a chapter">${chapters.map(([id,,label])=>`<button type="button" data-destination="${id}">${label}</button>`).join('')}</nav><button type="button" data-dismiss>Close contents</button>`;
+  shell.append(contents);
+  const contentsTrigger=query('.book-contents-trigger');
+  contentsTrigger.addEventListener('click',()=>{
+    for(const entry of contents.querySelectorAll('[data-destination]')){
+      entry.toggleAttribute('autofocus',open&&entry.dataset.destination===chapter);
+      if(open&&entry.dataset.destination===chapter)entry.setAttribute('aria-current','page');
+      else entry.removeAttribute('aria-current');
+    }
+    contents.showModal();
+  });
+  contents.addEventListener('keydown',event=>event.stopPropagation());
+  contents.addEventListener('click',event=>{
+    const entry=event.target.closest('[data-destination]');
+    if(entry||event.target.closest('[data-dismiss]'))contents.close();
+    if(entry)select(entry.dataset.destination);
+  });
+  let hoverFrame=0,point={x:0,y:0};
+  function queueLook(x,y){
+    point={x,y};
+    if(!hoverFrame)hoverFrame=requestAnimationFrame(()=>{
+      hoverFrame=0;
+      if(!open&&!moving&&!gesture&&!reader&&!still())renderer?.look(point).catch(graphicsFailed);
+    });
+  }
+  stage.addEventListener('pointermove',event=>{
+    if(event.pointerType!=='mouse'||open||moving||gesture||reader||still()||!renderer)return;
+    const bounds=stage.getBoundingClientRect();
+    queueLook((event.clientX-bounds.left)/bounds.width*2-1,(event.clientY-bounds.top)/bounds.height*2-1);
+  });
+  stage.addEventListener('pointerleave',()=>queueLook(0,0));
   query('[data-book-open]').addEventListener('click',openBook);query('[data-book-close]').addEventListener('click',closeBook);query('[data-book-next]').addEventListener('click',()=>step(1));query('[data-book-previous]').addEventListener('click',()=>step(-1));query('[data-book-back]').addEventListener('click',backToProjects);
   query('#book-chapter').addEventListener('change',event=>{if(event.target.value){if(reader)showReader(false);select(event.target.value);}});query('[data-book-reader]').addEventListener('click',()=>showReader(!reader));
   const syncMotion=()=>{const paused=still();query('[data-book-motion]').setAttribute('aria-pressed',String(paused));query('[data-book-motion]').textContent=paused?'Enable motion':'Pause motion';};syncMotion();
@@ -235,7 +278,7 @@ export async function initContinuousBook(){
   stage.addEventListener('pointermove',event=>{
     const g=gesture;if(!g||!g.ready)return;const dx=event.clientX-g.x;if(Math.abs(dx)<8&&!g.moved)return;g.moved=true;
     const now=performance.now();g.velocity=(g.lastX-event.clientX)*g.direction/Math.max(1,now-g.lastTime);g.lastX=event.clientX;g.lastTime=now;g.progress=Math.max(0,Math.min(1,(-dx*g.direction)/dimensions.width));
-    if(!g.active){g.active=true;setBusy(true);if(g.kind==='page')g.preparing=(async()=>{g.dest=await destination(g.direction);if(gesture!==g)return;if(!g.dest){g.invalid=true;return;}if(g.dest.close){g.kind='closing';return;}warmAssets(g.dest);const keys=await cacheSpread(g.dest.index,g.dest.model||{pages,revision});if(gesture===g&&renderer)await renderer.beginTurn({keys,dir:g.direction});})();}
+    if(!g.active){g.active=true;setBusy(true);if(g.kind==='page')g.preparing=(async()=>{g.dest=await destination(g.direction);if(gesture!==g)return;if(!g.dest){g.invalid=true;return;}if(g.dest.close){g.kind='closing';return;}warmAssets(g.dest);const keys=await cacheSpread(g.dest.index,g.dest.model||{pages,revision});if(gesture===g&&renderer){await renderer.beginTurn({keys,dir:g.direction});if(gesture===g)shell.classList.add('is-animating');}})();}
     cancelAnimationFrame(dragFrame);dragFrame=requestAnimationFrame(async()=>{if(g.preparing)await g.preparing;if(gesture!==g||g.invalid)return;if(renderer){if(g.kind==='cover'||g.kind==='closing')renderer.dragCover(g.kind==='closing'?1-g.progress:g.progress).catch(graphicsFailed);else renderer.dragTurn(g.progress).catch(graphicsFailed);}else query('.continuous-cover').style.transform=`translate(-50%,-50%) rotateY(${-g.progress*170}deg)`;});
   });
   async function release(event,cancelled=false){

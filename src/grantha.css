@@ -107,3 +107,22 @@ html[data-theme=dark] .continuous-shell{filter:sepia(.12) brightness(.96)}
 @media(max-width:1399px){.continuous-bookmarks{display:none}}
 
 @media(max-height:600px) and (min-width:600px){.continuous-header{height:60px;min-height:60px;padding:8px 14px;align-items:center}.continuous-header nav{flex-wrap:nowrap;gap:4px}.continuous-header nav button,.continuous-header nav>a,.continuous-header nav select{font-size:11px;padding:6px 8px;min-height:44px}.continuous-header nav select{max-width:155px}.continuous-header [data-book-theme]{display:inline-flex;align-items:center;justify-content:center;width:44px;font-size:0;padding:0}.continuous-header [data-book-theme]::after{content:'☼';font:24px Georgia}.continuous-navigation{height:58px;min-height:58px;flex-wrap:nowrap;padding:6px}.continuous-announcement{order:0;width:auto;font-size:11px}.continuous-shell .continuous-filter{height:52px;min-height:52px}.continuous-shell.reader-active{height:60px}.continuous-bookmarks{display:none}}
+
+.continuous-mode #book-chapter,.reader-active .book-contents-trigger{display:none}
+.book-contents{width:min(30rem,92vw);max-height:85dvh;overflow:auto;background:#fff9ec;color:#4a3427;border:3px double #a47a48;padding:1.4rem}
+.book-contents::backdrop{background:#40302580}
+.book-contents h2{font:2rem Georgia;margin:0 0 1rem}
+.book-contents nav{display:grid;gap:4px;margin-bottom:1rem}
+.book-contents nav button{text-align:left;min-height:44px}
+.book-contents [aria-current]{border-left:5px solid #8f2f25;font-weight:700}
+.folio-surface::before,.folio-surface::after{position:absolute;bottom:0;width:22px;height:22px;z-index:3;pointer-events:none}
+.can-advance .folio-right::after,.can-advance.single-leaf .folio-left::after{content:'';right:0;background:linear-gradient(135deg,transparent 49%,#c8ae80 51%,#f4e4bf 75%,#93795a 100%)}
+.can-reverse .folio-left::before{content:'';left:0;background:linear-gradient(225deg,transparent 49%,#c8ae80 51%,#f4e4bf 75%,#93795a 100%)}
+.folio-surface,.continuous-shell:not(.is-open) canvas{cursor:grab}
+.folio-text,.folio-running-title{cursor:text}.folio-surface a{cursor:pointer}
+.continuous-stage:active canvas,.folio-surface:active{cursor:grabbing}
+
+.turn-hint{position:absolute;top:78px;left:50%;transform:translateX(-50%);font:13px var(--sans);color:var(--book-ink,#4a3427);white-space:nowrap}
+.continuous-shell:has(.continuous-filter:not([hidden])) .turn-hint{display:none}
+@media(max-width:900px){.turn-hint{top:124px}}
+@media(max-height:600px) and (min-width:600px){.turn-hint{top:70px}}
